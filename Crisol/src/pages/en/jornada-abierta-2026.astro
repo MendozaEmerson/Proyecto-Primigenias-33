@@ -4,7 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { getClasesJornada } from '../../services/strapi';
 
-const clasesJornadaRaw = await getClasesJornada('2026');
+const clasesJornadaRaw = await getClasesJornada('2026', 'en');
 const clasesJornada = clasesJornadaRaw.map(c => ({
   numero: c.numeroClase,
   titulo: c.tituloClase,

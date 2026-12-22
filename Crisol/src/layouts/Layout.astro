@@ -8,11 +8,15 @@ interface Props {
   description?: string;
 }
 
-const { 
-  title = "Instituto Primigenias 33 | Ciencias Ónticas & Campus Virtual",
-  description = "Portal de información institucional, diplomados en Coaching Transpersonal, Numerología Óntica y acceso a Moodle del Instituto Primigenias 33."
-} = Astro.props;
 const currentLang = Astro.url.pathname.startsWith('/en') ? 'en' : 'es';
+const { 
+  title = currentLang === 'en'
+    ? "Primigenias 33 Institute | Ontic Sciences & Virtual Campus"
+    : "Instituto Primigenias 33 | Ciencias Ónticas & Campus Virtual",
+  description = currentLang === 'en'
+    ? "Institutional information portal, Ontic Numerology and Transpersonal Coaching programs, and Moodle Virtual Campus access at Primigenias 33 Institute."
+    : "Portal de información institucional, diplomados en Coaching Transpersonal, Numerología Óntica y acceso a Moodle del Instituto Primigenias 33."
+} = Astro.props;
 ---
 
 <!DOCTYPE html>

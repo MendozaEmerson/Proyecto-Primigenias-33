@@ -39,7 +39,7 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
     <!-- Columna 4: LOGO OFICIAL Y CONTADOR DE VISITAS -->
     <div class="footer-col logo-col">
       <div class="official-logo-wrapper">
-        <img src="/images/logo-1-clean.png" alt="Escuela Primigenias 33 - Ciencias Ónticas" class="official-logo-img" />
+        <img src="/images/logo-1-clean.png" alt={lang === "en" ? "Primigenias 33 School - Ontic Sciences" : "Escuela Primigenias 33 - Ciencias Ónticas"} class="official-logo-img" />
         <div class="logo-title-group">
           <span class="logo-brand-text">PRIMIGENIAS 33</span>
           <span class="logo-sub-text">{lang === "en" ? "SCHOOL OF ONTIC SCIENCES" : "ESCUELA DE CIENCIAS ÓNTICAS"}</span>

@@ -3,10 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
-import { docentesList } from '../../data/docentes';
+import { docentesListEn } from '../../data/docentes';
 ---
 
-<Layout title="Directorio de Profesionales | Instituto Primigenias 33" description="Conoce al cuerpo docente y profesionales egresados capacitados en el Instituto Primigenias 33.">
+<Layout title="Professional Directory | Primigenias 33 Institute" description="Meet the teaching staff and certified professionals trained at Primigenias 33 Institute.">
   <Header />
 
   <main class="directorio-main">
@@ -25,7 +25,7 @@ import { docentesList } from '../../data/docentes';
     <section class="section">
       <div class="container">
         <div class="docentes-grid">
-          {docentesList.map((docente) => (
+          {docentesListEn.map((docente) => (
             <article class="glass-panel docente-card highlight-gold breathing-glow">
               <div class="docente-img-box">
                 <img src={docente.imagen} alt={docente.nombre} class="docente-img" />
@@ -36,7 +36,7 @@ import { docentesList } from '../../data/docentes';
                 <span class="docente-rol">{docente.rol}</span>
                 <p class="docente-bio">{docente.bio}</p>
                 <div class="docente-action">
-                  <a href="/en/contacto/" class="btn btn-outline-light btn-block">Consultar con Docente</a>
+                  <a href="/en/contacto/" class="btn btn-outline-light btn-block">Consult with Instructor</a>
                 </div>
               </div>
             </article>

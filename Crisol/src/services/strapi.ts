@@ -1,6 +1,6 @@
-import { eventosPorAnioList, type BloqueEventoPorAnio } from '../data/eventos';
-import { testimoniosList, type TestimonioAlumno } from '../data/testimonios';
-import { docentesList } from '../data/docentes';
+import { eventosPorAnioList, eventosPorAnioListEn, type BloqueEventoPorAnio } from '../data/eventos';
+import { testimoniosList, testimoniosListEn, type TestimonioAlumno } from '../data/testimonios';
+import { docentesList, docentesListEn } from '../data/docentes';
 
 const STRAPI_URL = import.meta.env.STRAPI_URL || 'http://localhost:1337';
 
@@ -34,7 +34,11 @@ export async function fetchStrapiData<T>(endpoint: string, fallbackData: T): Pro
 }
 
 // 1. EVENTOS ANUALES (Eventos por Año + SubEventos)
-export async function getEventosAnuales(): Promise<BloqueEventoPorAnio[]> {
+export async function getEventosAnuales(lang: 'es' | 'en' = 'es'): Promise<BloqueEventoPorAnio[]> {
+  if (lang === 'en') {
+    return eventosPorAnioListEn;
+  }
+
   const strapiData = await fetchStrapiData<any[]>('evento-anuales', []);
   if (!strapiData || strapiData.length === 0) {
     return eventosPorAnioList;
@@ -70,12 +74,17 @@ export interface IntegranteEquipo {
   foto: string;
 }
 
-export async function getIntegrantesEquipo(): Promise<IntegranteEquipo[]> {
-  const fallbackList: IntegranteEquipo[] = docentesList.map(d => ({
+export async function getIntegrantesEquipo(lang: 'es' | 'en' = 'es'): Promise<IntegranteEquipo[]> {
+  const sourceDocentes = lang === 'en' ? docentesListEn : docentesList;
+  const fallbackList: IntegranteEquipo[] = sourceDocentes.map(d => ({
     nombre: d.nombre,
     cargo: d.especialidad,
     foto: d.imagen
   }));
+
+  if (lang === 'en') {
+    return fallbackList;
+  }
 
   const strapiData = await fetchStrapiData<any[]>('integrantes', []);
   if (!strapiData || strapiData.length === 0) {
@@ -99,7 +108,24 @@ export interface FotoGaleria {
   imagen: string;
 }
 
-export async function getGaleriaInicio(): Promise<FotoGaleria[]> {
+export async function getGaleriaInicio(lang: 'es' | 'en' = 'es'): Promise<FotoGaleria[]> {
+  if (lang === 'en') {
+    return [
+      { titulo: 'Lake Titicaca', imagen: '/images/lago-titicaca.png' },
+      { titulo: 'Aramu Muru', imagen: '/images/aramu-muru.png' },
+      { titulo: 'Apu Pitusiray', imagen: '/images/apu-pitusiray.png' },
+      { titulo: 'Ñaupa Iglesia', imagen: '/images/naupa-iglesia.png' },
+      { titulo: 'Numerology', imagen: '/images/numerologia-oficial.png' },
+      { titulo: 'The Origin', imagen: '/images/origen-logo.png' },
+      { titulo: 'Island of the Sun 2024', imagen: '/images/eventos/2024-isla-1.png' },
+      { titulo: 'Island of the Sun 2024', imagen: '/images/eventos/2024-isla-2.png' },
+      { titulo: 'Portal of Aramu Muru 2024', imagen: '/images/eventos/2024-aramu-1.png' },
+      { titulo: 'Portal of Aramu Muru 2024', imagen: '/images/eventos/2024-aramu-3.png' },
+      { titulo: 'Petroglyphs of La Caldera 2023', imagen: '/images/eventos/2023-petroglifos-1.png' },
+      { titulo: 'Petroglyphs of La Caldera 2023', imagen: '/images/eventos/2023-petroglifos-3.png' }
+    ];
+  }
+
                   const fallback: FotoGaleria[] = [
       { titulo: 'Lago Titicaca', imagen: '/images/lago-titicaca.png' },
       { titulo: 'Aramu Muru', imagen: '/images/aramu-muru.png' },
@@ -136,7 +162,17 @@ export async function getGaleriaInicio(): Promise<FotoGaleria[]> {
 }
 
 // 4. TESTIMONIOS DE ALUMNOS (Inicio)
-export async function getTestimoniosAlumnos(): Promise<TestimonioAlumno[]> {
+export async function getTestimoniosAlumnos(lang: 'es' | 'en' = 'es'): Promise<TestimonioAlumno[]> {
+  if (lang === 'en') {
+    return testimoniosListEn.map((t, idx) => ({
+      id: String(idx),
+      nombre: t.nombre,
+      curso: t.rol,
+      comentario: t.cita,
+      avatar: t.foto
+    }));
+  }
+
   const strapiData = await fetchStrapiData<any[]>('testimonios', []);
   if (!strapiData || strapiData.length === 0) {
     return testimoniosList.map((t, idx) => ({
@@ -189,7 +225,16 @@ export interface SeminarioAnualData {
   pdfUrl: string;
 }
 
-export async function getSeminarioAnual(anio: string = '2026'): Promise<SeminarioAnualData> {
+export async function getSeminarioAnual(anio: string = '2026', lang: 'es' | 'en' = 'es'): Promise<SeminarioAnualData> {
+  if (lang === 'en') {
+    return {
+      titulo: `Annual Seminar: Ontic Numerology ${anio}`,
+      subtitulo: 'A profound journey into the frequencies, archetypes, and lessons that will shape the new annual cycle.',
+      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      pdfUrl: '/images/curso-numerologia-diploma.jpg',
+    };
+  }
+
   const fallback: SeminarioAnualData = {
     titulo: `Seminario Anual: Numerología Óntica ${anio}`,
     subtitulo: 'Un viaje profundo hacia las frecuencias, arquetipos y aprendizajes que marcarán el nuevo ciclo anual.',
@@ -222,7 +267,28 @@ export interface ClaseJornadaData {
   duracion: string;
 }
 
-export async function getClasesJornada(anio: string = '2026'): Promise<ClaseJornadaData[]> {
+export async function getClasesJornada(anio: string = '2026', lang: 'es' | 'en' = 'es'): Promise<ClaseJornadaData[]> {
+  if (lang === 'en') {
+    return [
+      {
+        numeroClase: '01',
+        categoriaBadge: 'ONTIC FOUNDATIONS',
+        tituloClase: 'Class 1: Introduction to Ontic Design and Decoding',
+        descripcion: 'Theoretical foundations on the structure of the psyche, decoding unconscious mandates, and awakening the observing consciousness.',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        duracion: '45 min',
+      },
+      {
+        numeroClase: '02',
+        categoriaBadge: 'PSYCHOLOGY & ARCHETYPES',
+        tituloClase: 'Class 2: The 9 Archetypes of Personal Transmutation',
+        descripcion: 'Practical exploration of archetypes applied to self-awareness, relationships, and shadow integration.',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        duracion: '50 min',
+      },
+    ];
+  }
+
   const fallback: ClaseJornadaData[] = [
     {
       numeroClase: 'Clase 01',

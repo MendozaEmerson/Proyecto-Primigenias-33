@@ -28,3 +28,27 @@ export const galleryCarouselImages = [
   { src: "/images/carrusel-4.png", alt: "Evento Presencial" },
   { src: "/images/numerologia-oficial.png", alt: "Clase de Numerología Base Óntica" }
 ];
+
+export const testimoniosListEn: Testimonio[] = [
+  {
+    nombre: "Numerology Student",
+    foto: "/images/alumno1.png",
+    rol: "Ontic Numerology",
+    cita: "«Thanks to numerology, I was able to recognize my shadows, gifts, and essence. This tool was fundamental in my self-knowledge, as it helped me understand my life purpose and find the path toward the answer to the great question: who am I?»"
+  },
+  {
+    nombre: "Numerology Student",
+    foto: "/images/alumno2.png",
+    rol: "Ontic Numerology",
+    cita: "Before discovering numerology, I felt my life was an endless, meaningless routine, limited to working and surviving; however, the sessions and classes on this wonderful subject completely transformed my perspective by reminding me of my true identity, my forgotten talents, and the purpose of my past experiences. This knowledge not only opened my eyes and rekindled my inner spark with hope, but also became the fundamental guide that today inspires me to keep discovering myself and fulfilling my mission in this world."
+  }
+];
+
+export const galleryCarouselImagesEn = [
+  { src: "/images/lago-titicaca.png", alt: "Lake Titicaca" },
+  { src: "/images/aramu-muru.png", alt: "Aramu Muru" },
+  { src: "/images/naupa-iglesia.png", alt: "Ñaupa Iglesia" },
+  { src: "/images/apu-pitusiray.png", alt: "Apu Pitusiray" },
+  { src: "/images/carrusel-4.png", alt: "In-Person Event" },
+  { src: "/images/numerologia-oficial.png", alt: "Ontic Foundation Numerology Class" }
+];

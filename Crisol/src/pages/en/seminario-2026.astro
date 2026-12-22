@@ -4,10 +4,10 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { getSeminarioAnual } from '../../services/strapi';
 
-const seminarioData = await getSeminarioAnual('2026');
+const seminarioData = await getSeminarioAnual('2026', 'en');
 ---
 
-<Layout title={`${seminarioData.titulo} | Instituto Primigenias 33`}>
+<Layout title={`${seminarioData.titulo} | Primigenias 33 Institute`}>
   <Header />
 
   <main class="seminario-main">

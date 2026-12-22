@@ -5,8 +5,9 @@ const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
 // Componente de Carrusel de Imágenes Institucionales + Testimonios
 import { getGaleriaInicio, getTestimoniosAlumnos } from '../../services/strapi';
 
-const galleryImages = await getGaleriaInicio();
-const testimoniosList = await getTestimoniosAlumnos();
+const currentLang = lang === 'en' ? 'en' : 'es';
+const galleryImages = await getGaleriaInicio(currentLang);
+const testimoniosList = await getTestimoniosAlumnos(currentLang);
 ---
 
 <section class="section bg-dim">
@@ -82,7 +83,7 @@ const testimoniosList = await getTestimoniosAlumnos();
         tFoto.alt = item.nombre || (lang === 'en' ? 'Student' : 'Estudiante');
       }
       if (tNombre) tNombre.textContent = item.nombre || (lang === 'en' ? 'Student' : 'Estudiante');
-      if (tRol) tRol.textContent = item.curso || item.rol || 'Numerología Óntica';
+      if (tRol) tRol.textContent = item.curso || item.rol || (lang === 'en' ? 'Ontic Numerology' : 'Numerología Óntica');
       if (tGranCita) tGranCita.textContent = item.comentario || item.cita || '';
 
       dots.forEach((dot, idx) => {

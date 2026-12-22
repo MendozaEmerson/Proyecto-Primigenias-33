@@ -20,7 +20,7 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
       <div class="glass-panel p-card card-with-image highlight-cyan">
         <span class="card-badge badge-cyan">{lang === "en" ? "Free Day" : "Jornada Gratuita"}</span>
         <div class="card-img-wrapper">
-          <img src="/images/jornada-abierta-bg.png" alt="Jornada Abierta 2027 - Clases Gratuitas Instituto Primigenias 33" class="card-banner-img" />
+          <img src="/images/jornada-abierta-bg.png" alt={lang === "en" ? "Open Day 2027 - Free Classes Primigenias 33 Institute" : "Jornada Abierta 2027 - Clases Gratuitas Instituto Primigenias 33"} class="card-banner-img" />
         </div>
         <div class="card-body">
           <h3>{lang === "en" ? "Open Day 2027: Free Classes" : "Jornada Abierta 2027: Clases Gratuitas"}</h3>
@@ -33,7 +33,7 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
       <div class="glass-panel p-card card-with-image highlight-cyan breathing-glow">
         <span class="card-badge badge-gold">{lang === "en" ? "In-Person" : "Presencial"}</span>
         <div class="card-img-wrapper">
-          <img src="/images/evento-presencial.png" alt="{lang === "en" ? "FIELD CLASSROOM | MINTAKA TERRALAB" : "AULA EN CAMPO | MINTAKA TERRALAB"}" class="card-banner-img" />
+          <img src="/images/evento-presencial.png" alt={lang === "en" ? "FIELD CLASSROOM | MINTAKA TERRALAB" : "AULA EN CAMPO | MINTAKA TERRALAB"} class="card-banner-img" />
         </div>
         <div class="card-body">
           <h3>{lang === "en" ? "FIELD CLASSROOM | MINTAKA TERRALAB" : "AULA EN CAMPO | MINTAKA TERRALAB"}</h3>

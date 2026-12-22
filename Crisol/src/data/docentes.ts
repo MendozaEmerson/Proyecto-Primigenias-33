@@ -21,3 +21,16 @@ export const docentesList: Docente[] = [
     modalidad: "Docente Titular"
   }
 ];
+
+export const docentesListEn: Docente[] = [
+  {
+    id: "omar-zambrano",
+    nombre: "Omar Zambrano",
+    rol: "Lead Instructor",
+    especialidad: "Ontic Numerology & Transpersonal Sciences",
+    bio: "Instructor and facilitator specialized in ontic sciences, archetypes, and transpersonal development.",
+    imagen: "/images/omar.png",
+    badge: "badge-gold",
+    modalidad: "Principal Faculty"
+  }
+];

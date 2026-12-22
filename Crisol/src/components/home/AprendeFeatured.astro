@@ -20,7 +20,7 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
       <!-- Card 1: Numerología (Curso) -->
       <div class="glass-panel curso-card-featured highlight-gold breathing-glow">
         <div class="curso-image-side">
-          <img src="/images/numerologia-oficial.png" alt="Diplomado en Numerología Óntica" class="curso-banner-img" />
+          <img src="/images/numerologia-oficial.png" alt={lang === "en" ? "Diploma in Ontic Numerology" : "Diplomado en Numerología Óntica"} class="curso-banner-img" />
           <div class="badge-type">{lang === "en" ? "Course" : "Curso"}</div>
         </div>
         <div class="curso-info-side">
@@ -49,7 +49,7 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
       <!-- Card: Consultoría -->
       <div class="glass-panel curso-card-featured highlight-gold breathing-glow">
         <div class="curso-image-side">
-          <img src="/images/consultoria.png" alt="Mi Consultorio Personal - Numerología Óntica" class="curso-banner-img" style="object-position: top;" />
+          <img src="/images/consultoria.png" alt={lang === "en" ? "My Personal Clinic - Ontic Numerology" : "Mi Consultorio Personal - Numerología Óntica"} class="curso-banner-img" style="object-position: top;" />
           <div class="badge-type" style="background: var(--accent-gold); color: #000;">{lang === "en" ? "Consulting" : "Consultoría"}</div>
         </div>
         <div class="curso-info-side">
@@ -66,7 +66,7 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
       <!-- Card 2: Taller Nombres de Bebés (Nuevo) -->
       <div class="glass-panel curso-card-featured highlight-gold breathing-glow">
         <div class="curso-image-side">
-          <img src="/images/taller-nombres-oficial.png" alt="Taller: Nombre ideal para tu bebé" class="curso-banner-img" style="object-position: top;" />
+          <img src="/images/taller-nombres-oficial.png" alt={lang === "en" ? "Workshop: Co-create your baby's name" : "Taller: Nombre ideal para tu bebé"} class="curso-banner-img" style="object-position: top;" />
           <div class="badge-type" style="background: var(--accent-gold); color: #000;">{lang === "en" ? "Workshop" : "Taller"}</div>
         </div>
         <div class="curso-info-side">
@@ -89,7 +89,7 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
       <!-- Card 3: Frecuencia Emprendedora -->
       <div class="glass-panel curso-card-featured highlight-gold breathing-glow">
         <div class="curso-image-side">
-          <img src="/images/frecuencia-emprendedora.png" alt="Taller: Frecuencia Emprendedora 33" class="curso-banner-img" style="object-position: top;" />
+          <img src="/images/frecuencia-emprendedora.png" alt={lang === "en" ? "Workshop: Entrepreneurial Frequency 33" : "Taller: Frecuencia Emprendedora 33"} class="curso-banner-img" style="object-position: top;" />
           <div class="badge-type" style="background: var(--accent-gold); color: #000;">{lang === "en" ? "Workshop" : "Taller"}</div>
         </div>
         <div class="curso-info-side">
@@ -111,7 +111,7 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
       <!-- Card 4: Arquetipos y Frecuencias -->
       <div class="glass-panel curso-card-featured highlight-gold breathing-glow">
         <div class="curso-image-side">
-          <img src="/images/arquetipos-frecuencias.png" alt="Taller: Arquetipos y Frecuencias" class="curso-banner-img" style="object-position: top;" />
+          <img src="/images/arquetipos-frecuencias.png" alt={lang === "en" ? "Workshop: Archetypes and Frequencies" : "Taller: Arquetipos y Frecuencias"} class="curso-banner-img" style="object-position: top;" />
           <div class="badge-type" style="background: var(--accent-gold); color: #000;">{lang === "en" ? "Workshop" : "Taller"}</div>
         </div>
         <div class="curso-info-side">

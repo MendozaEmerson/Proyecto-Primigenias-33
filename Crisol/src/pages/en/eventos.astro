@@ -5,7 +5,7 @@ import Footer from '../../components/Footer.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import { getEventosAnuales } from '../../services/strapi';
 
-const eventosPorAnioList = await getEventosAnuales();
+const eventosPorAnioList = await getEventosAnuales('en');
 ---
 
 <Layout title="Events & Exhibitions | Primigenias 33 Institute" description="Gallery of events and historical exhibitions of the Primigenias 33 Institute.">

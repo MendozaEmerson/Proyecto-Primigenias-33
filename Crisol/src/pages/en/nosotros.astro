@@ -5,7 +5,7 @@ import Footer from '../../components/Footer.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import { getIntegrantesEquipo } from '../../services/strapi';
 
-const teamMembers = await getIntegrantesEquipo();
+const teamMembers = await getIntegrantesEquipo('en');
 ---
 
 <Layout title="About Us | Primigenias 33 School" description="Discover the history, institutional pillars, and vision of the Primigenias 33 School of Ontic Sciences and its leadership team.">
@@ -28,7 +28,7 @@ const teamMembers = await getIntegrantesEquipo();
       <div class="container">
         <div class="glass-panel nosotros-grid highlight-gold">
           <div class="nosotros-img-col">
-            <img src="/images/nosotros-caminata.png" alt="Comunidad de la Escuela Primigenias 33" class="nosotros-img" />
+            <img src="/images/nosotros-caminata.png" alt="Primigenias 33 School Community" class="nosotros-img" />
           </div>
           <div class="nosotros-text-col">
             <h2 class="section-heading">About Us</h2>
