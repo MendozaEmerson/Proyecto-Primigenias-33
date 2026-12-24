@@ -14,42 +14,16 @@ const formacionesListEn = [
     btnText: "Explore Training"
   }
 ];
-
-const talleresListEn = [
-  {
-    id: "taller-bebes",
-    titulo: "CO - CREATING YOUR BABY'S NAME",
-    imagen: "/images/taller-nombres-oficial.png",
-    desc: "Let's talk about your baby's name... not from fleeting trends, but from their pure essence.",
-    link: "/en/talleres/nombres-bebes/",
-    btnText: "View Workshop"
-  },
-  {
-    id: "frecuencia-emprendedora",
-    titulo: "Entrepreneurial Frequency 33 Workshop",
-    imagen: "/images/frecuencia-emprendedora.png",
-    desc: "Tools from Ontic Numerology to give direction and high frequency to your business purpose.",
-    link: "/en/talleres/frecuencia-emprendedora/",
-    btnText: "Discover Workshop"
-  },
-  {
-    id: "arquetipos-frecuencias",
-    titulo: "Archetypes and Frequencies",
-    imagen: "/images/arquetipos-frecuencias.png",
-    desc: "Integration of Ontic Numerology into Therapeutic Consultation to optimize clinical diagnostics.",
-    link: "/en/talleres/arquetipos-frecuencias/",
-    btnText: "Discover Workshop"
-  }
-];
 ---
 
-<Layout title="Trainings & Diplomas | Primigenias 33 Institute" description="Explore our trainings in Transpersonal Coaching, Ontic Numerology, and Quantum Memories at Primigenias 33 Institute.">
+<Layout title="School & Courses | Primigenias 33 School" description="Explore our courses and trainings in Ontic Numerology at Primigenias 33 School.">
   <Header />
 
   <main class="formaciones-main">
     <!-- Header Banner -->
     <section class="page-header hero-bg-overlay">
       <div class="container text-center scroll-reveal">
+        <span class="badge badge-gold">School of Ontic Numerology</span>
         <h1 class="page-title text-gradient-flame">OUR COURSES & ACADEMIC TRAININGS</h1>
         <p class="lead">
           Educational programs designed for self-discovery, personal transformation, and professional mastery in Ontic Sciences.
@@ -85,34 +59,6 @@ const talleresListEn = [
                       All Rights Reserved
                     </div>
                   )}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-    
-    <!-- Sección Talleres -->
-    <section class="section" style="padding-top: 1rem;">
-      <div class="container">
-        <div class="section-title text-center" style="margin-bottom: 2rem;">
-          <h2 style="font-size: 2.2rem; color: #fff;">Workshops</h2>
-          <div style="width: 50px; height: 3px; background: var(--accent-gold); margin: 0.5rem auto 0;"></div>
-        </div>
-        <div class="formaciones-grid">
-          {talleresListEn.map((item) => (
-            <article class="glass-panel formacion-card highlight-gold breathing-glow">
-              <div class="card-img-box">
-                <img src={item.imagen} alt={item.titulo} class="card-img" style="object-position: top;" />
-              </div>
-              <div class="card-body-content">
-                <h3 class="card-title">{item.titulo}</h3>
-                <p class="card-desc">{item.desc}</p>
-                <div class="card-action-box">
-                  <a href={item.link} class="btn btn-primary btn-block">
-                    {item.btnText}
-                  </a>
                 </div>
               </div>
             </article>

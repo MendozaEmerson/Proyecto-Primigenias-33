@@ -1,0 +1,171 @@
+---
+import { getLangFromUrl } from "../../i18n/utils";
+const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
+const basePath = lang === 'en' ? '/en' : '';
+const getUrl = (path: string) => path === '/' && basePath ? basePath + '/' : basePath + path;
+
+const cards = lang === 'en'
+  ? [
+      {
+        num: "01",
+        title: "Workshops",
+        desc: "Choose a topic to explore in two live sessions. You will receive a personalized PDF report. S/ 150 per workshop.",
+        btnText: "Explore the three workshops",
+        href: getUrl("/talleres/"),
+      },
+      {
+        num: "02",
+        title: "Clinic",
+        desc: "Speak privately with Omar about the topic of your choice and receive your numerological chart during the session. Up to 60 minutes via Google Meet. S/ 150.",
+        btnText: "Explore individual consultation",
+        href: getUrl("/consultorio/"),
+      },
+      {
+        num: "03",
+        title: "School",
+        desc: "Learn Ontic Numerology across three consecutive levels. The first level lasts three months and costs S/ 300 per month, S/ 900 in total.",
+        btnText: "View training and benefits",
+        href: getUrl("/formaciones/"),
+      },
+      {
+        num: "04",
+        title: "Mintaka TerraLab",
+        desc: "Share one or two days of learning in nature. Discover expeditions in Peru and abroad and the requirements to participate.",
+        btnText: "View self-discovery trips",
+        href: getUrl("/eventos-presenciales/"),
+      },
+    ]
+  : [
+      {
+        num: "01",
+        title: "Talleres",
+        desc: "Elige un tema para explorar en dos encuentros en vivo. Recibirás un informe personalizado en PDF. S/ 150 por taller.",
+        btnText: "Explorar los tres talleres",
+        href: getUrl("/talleres/"),
+      },
+      {
+        num: "02",
+        title: "Consultorio",
+        desc: "Conversa en privado con Omar sobre el tema que elijas y recibe tu mapa numerológico durante la sesión. Hasta 60 minutos por Google Meet. S/ 150.",
+        btnText: "Conocer la consulta individual",
+        href: getUrl("/consultorio/"),
+      },
+      {
+        num: "03",
+        title: "Escuela",
+        desc: "Aprende Numerología Óntica en tres niveles consecutivos. El primer nivel dura tres meses y cuesta S/ 300 al mes, S/ 900 en total.",
+        btnText: "Ver formación y beneficios",
+        href: getUrl("/formaciones/"),
+      },
+      {
+        num: "04",
+        title: "Mintaka TerraLab",
+        desc: "Comparte un día o dos de aprendizaje en la naturaleza. Conoce las salidas en Perú y el extranjero y los requisitos para participar.",
+        btnText: "Ver viajes de autoconocimiento",
+        href: getUrl("/eventos-presenciales/"),
+      },
+    ];
+---
+
+<section class="section access-section">
+  <div class="container">
+    <div class="section-title text-center">
+      <h2>{lang === "en" ? "Where would you like to start?" : "¿Por dónde quieres empezar?"}</h2>
+    </div>
+
+    <div class="access-grid">
+      {cards.map((card) => (
+        <article class="glass-panel access-card">
+          <div class="access-card-top">
+            <span class="access-num">{card.num}</span>
+            <h3>{card.title}</h3>
+          </div>
+          <p class="access-desc">{card.desc}</p>
+          <div class="access-action">
+            <a href={card.href} class="btn btn-primary btn-block">
+              {card.btnText}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .access-section {
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+  }
+
+  .access-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .access-card {
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    border-top: 3px solid var(--accent-gold, #f59e0b);
+  }
+
+  .access-card-top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+  }
+
+  .access-num {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--accent-gold, #f59e0b);
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    flex-shrink: 0;
+  }
+
+  .access-card h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .access-desc {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.65;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .access-action {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .btn-block {
+    width: 100%;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .access-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .access-card {
+      padding: 1.75rem;
+    }
+  }
+</style>
