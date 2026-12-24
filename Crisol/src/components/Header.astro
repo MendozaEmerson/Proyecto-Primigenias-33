@@ -16,16 +16,16 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
       <img src="/images/logo-1-clean.png" alt={lang === "en" ? "Sacred Emblem Primigenias 33" : "Emblema Sagrado Primigenias 33"} class="header-logo-img" />
       <div class="logo-text">
         <span class="brand">PRIMIGENIAS<span class="brand-number">33</span></span>
-        <span class="subtext">{lang === "en" ? "SCHOOL OF ONTIC SCIENCES" : "ESCUELA DE CIENCIAS ÓNTICAS"}</span>
+        <span class="subtext">{lang === "en" ? "School and Clinic of Ontic Numerology" : "Escuela y Consultorio de Numerología Óntica"}</span>
       </div>
     </a>
 
     <nav class="nav-links">
-      <a href={getUrl("/")} class={cleanPath === "/" ? "active" : ""}>{t("nav.home")}</a>
+      <a href={getUrl("/talleres/")} class={cleanPath.startsWith("/talleres") ? "active" : ""}>{t("nav.workshops")}</a>
+      <a href={getUrl("/consultoria/")} class={cleanPath.startsWith("/consultoria") ? "active" : ""}>{t("nav.consulting")}</a>
+      <a href={getUrl("/formaciones/")} class={cleanPath.startsWith("/formaciones") ? "active" : ""}>{t("nav.school")}</a>
+      <a href={getUrl("/eventos/")} class={cleanPath === "/eventos" || cleanPath === "/eventos/" ? "active" : ""}>{t("nav.mintaka")}</a>
       <a href={getUrl("/nosotros/")} class={cleanPath.startsWith("/nosotros") ? "active" : ""}>{t("nav.about")}</a>
-      <a href={getUrl("/consultoria/")} class={cleanPath.startsWith("/consultoria") ? "active" : ""}>{lang === "en" ? "My Consulting" : "Mi Consultoría"}</a>
-      <a href={getUrl("/formaciones/")} class={cleanPath.startsWith("/formaciones") ? "active" : ""}>{lang === "en" ? "Trainings" : "Formaciones"}</a>
-      <a href={getUrl("/eventos/")} class={cleanPath === "/eventos" || cleanPath === "/eventos/" ? "active" : ""}>{t("nav.events")}</a>
       <a href={getUrl("/contacto/")} class={cleanPath.startsWith("/contacto") ? "active" : ""}>{t("nav.contact")}</a>
     </nav>
 
@@ -55,11 +55,11 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
       <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
         <LanguagePicker />
       </div>
-      <a href={getUrl("/")} class={cleanPath === "/" ? "active" : ""}>{t("nav.home")}</a>
+      <a href={getUrl("/talleres/")} class={cleanPath.startsWith("/talleres") ? "active" : ""}>{t("nav.workshops")}</a>
+      <a href={getUrl("/consultoria/")} class={cleanPath.startsWith("/consultoria") ? "active" : ""}>{t("nav.consulting")}</a>
+      <a href={getUrl("/formaciones/")} class={cleanPath.startsWith("/formaciones") ? "active" : ""}>{t("nav.school")}</a>
+      <a href={getUrl("/eventos/")} class={cleanPath === "/eventos" || cleanPath === "/eventos/" ? "active" : ""}>{t("nav.mintaka")}</a>
       <a href={getUrl("/nosotros/")} class={cleanPath.startsWith("/nosotros") ? "active" : ""}>{t("nav.about")}</a>
-      <a href={getUrl("/consultoria/")} class={cleanPath.startsWith("/consultoria") ? "active" : ""}>{lang === "en" ? "My Consulting" : "Mi Consultoría"}</a>
-      <a href={getUrl("/formaciones/")} class={cleanPath.startsWith("/formaciones") ? "active" : ""}>{lang === "en" ? "Trainings" : "Formaciones"}</a>
-      <a href={getUrl("/eventos/")} class={cleanPath === "/eventos" || cleanPath === "/eventos/" ? "active" : ""}>{t("nav.events")}</a>
       <a href={getUrl("/contacto/")} class={cleanPath.startsWith("/contacto") ? "active" : ""}>{t("nav.contact")}</a>
       
       <a href="http://194.163.144.149:8085" target="_blank" rel="noopener noreferrer" class="btn btn-moodle btn-mobile-moodle">
@@ -105,17 +105,18 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
   }
 
   .navbar {
-    max-width: 1240px;
+    max-width: 1280px;
     margin: 0 auto;
     background: rgba(12, 12, 18, 0.86);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 9999px;
-    padding: 0.5rem 1.6rem;
+    padding: 0.5rem 1.35rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(245, 158, 11, 0.12);
     transition: all 0.3s ease;
   }
@@ -171,27 +172,28 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
 
   .subtext {
     font-family: var(--font-body);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 600;
     color: #ffffff;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.03em;
     opacity: 0.92;
+    white-space: nowrap;
   }
 
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.15rem;
   }
 
   .nav-links a {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
     color: var(--text-muted);
     transition: all 0.25s ease;
-    padding: 0.35rem 0.25rem;
+    padding: 0.35rem 0.2rem;
     position: relative;
+    white-space: nowrap;
   }
 
   .nav-links a:hover,
@@ -222,9 +224,10 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.55rem 1.25rem;
+    padding: 0.55rem 1.15rem;
     font-size: 0.875rem;
     border-radius: 9999px;
+    white-space: nowrap;
   }
 
   /* Hamburger Menu Styles */
@@ -292,7 +295,7 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
     border-radius: 9999px;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
     .header-logo-img { height: 50px; }
     .brand { font-size: 1.1rem; }
     .subtext { font-size: 0.55rem; }
