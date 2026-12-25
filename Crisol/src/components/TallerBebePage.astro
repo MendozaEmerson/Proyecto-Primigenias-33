@@ -1,0 +1,310 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+import { getLangFromUrl } from '../i18n/utils';
+
+const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
+const basePath = lang === 'en' ? '/en' : '';
+const getUrl = (path: string) => path === '/' && basePath ? basePath + '/' : basePath + path;
+
+const datesWaUrl = "https://wa.me/51967747483?text=Hola%2C%20BEB%C3%89.%20Quisiera%20conocer%20las%20fechas%20de%20ambos%20encuentros%20y%20c%C3%B3mo%20reservar%20mi%20lugar.";
+const reserveWaUrl = "https://wa.me/51967747483?text=Hola%2C%20BEB%C3%89.%20Quiero%20inscribirme.%20%C2%BFC%C3%B3mo%20env%C3%ADo%20los%20nombres%20y%20hasta%20cu%C3%A1ndo%20puedo%20hacerlo%3F";
+---
+
+<Layout
+  title={lang === 'en' ? "Workshop: Your Baby's Name | Primigenias 33" : "Taller: El Nombre del Bebé | Primigenias 33"}
+  description={lang === 'en'
+    ? "Explore up to two names for your baby from Ontic Numerology. Personalized PDF report and two live sessions via Google Meet."
+    : "Explora hasta dos nombres para tu bebé desde la Numerología Óntica. Informe personalizado en PDF y dos encuentros en vivo por Google Meet."}
+>
+  <Header />
+
+  <main class="taller-main">
+    <!-- Hero con imagen cálida, precio, modalidad y primer botón antes de los detalles -->
+    <section class="page-header hero-bg-overlay">
+      <div class="container hero-grid scroll-reveal">
+        <div class="hero-text-col">
+          <div class="badge-row">
+            <span class="badge badge-gold">
+              {lang === 'en' ? "Workshop · Your Baby's Name" : "Taller · El Nombre del Bebé"}
+            </span>
+          </div>
+
+          <h1 class="text-gradient-flame">
+            {lang === 'en'
+              ? "What story lies behind the names you are considering?"
+              : "¿Qué historia hay detrás de los nombres que estás considerando?"}
+          </h1>
+
+          <p class="lead">
+            {lang === 'en'
+              ? "Explore up to two names for your baby from Ontic Numerology. Omar Zambrano will prepare a personalized PDF report so you can compare your options and choose as a family."
+              : "Explora hasta dos nombres para tu bebé desde la Numerología Óntica. Omar Zambrano preparará un informe personalizado en PDF para que puedas comparar tus opciones y elegir en familia."}
+          </p>
+
+          <div class="glass-panel summary-box">
+            <p class="summary-price">
+              {lang === 'en'
+                ? "S/ 150 per registration. The father can join you at no additional cost."
+                : "S/ 150 por inscripción. El papá puede acompañarte sin costo adicional."}
+            </p>
+            <p class="summary-modality">
+              {lang === 'en'
+                ? "Two live 90-minute sessions each via Google Meet. No recording. We hold a new edition every two weeks."
+                : "Dos encuentros en vivo de 90 minutos cada uno por Google Meet. Sin grabación. Organizamos una edición cada dos semanas."}
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href={datesWaUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              {lang === 'en' ? "Check upcoming dates" : "Consultar las próximas fechas"}
+            </a>
+            <a href={getUrl("/talleres/")} class="btn btn-secondary">
+              {lang === 'en' ? "Back to Workshops" : "Volver a Talleres"}
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-img-col">
+          <div class="glass-panel photo-frame breathing-glow">
+            <img
+              src="/images/taller-nombres-oficial.png"
+              alt={lang === 'en' ? "Mother in warm natural light expecting her baby" : "Madre en luz cálida esperando a su bebé"}
+              class="hero-photo"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalles: ¿Cómo funciona? y ¿Quién elige el nombre? -->
+    <section class="section">
+      <div class="container details-container">
+        <div class="section-title text-center">
+          <h2>{lang === 'en' ? "How does it work?" : "¿Cómo funciona?"}</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="glass-panel step-card">
+            <span class="step-tag">{lang === 'en' ? "Before the workshop" : "Antes del taller"}</span>
+            <p>
+              {lang === 'en'
+                ? "Send the names you want to explore. Omar personally performs the calculations for each proposal."
+                : "Envía los nombres que deseas explorar. Omar realiza personalmente los cálculos de cada propuesta."}
+            </p>
+          </article>
+
+          <article class="glass-panel step-card">
+            <span class="step-tag">{lang === 'en' ? "First session" : "Primer encuentro"}</span>
+            <p>
+              {lang === 'en'
+                ? "You will learn the methodology and we will review two examples selected from the submitted cases, with the participants' authorization."
+                : "Conocerás la metodología y revisaremos dos ejemplos seleccionados entre los casos enviados, con autorización de las participantes."}
+            </p>
+          </article>
+
+          <article class="glass-panel step-card">
+            <span class="step-tag">{lang === 'en' ? "Second session" : "Segundo encuentro"}</span>
+            <p>
+              {lang === 'en'
+                ? "We will dedicate the session to questions and answers. You will receive your report even if your case is not presented in class."
+                : "Dedicaremos la sesión a preguntas y respuestas. Recibirás tu informe aunque tu caso no se presente en clase."}
+            </p>
+          </article>
+        </div>
+
+        <div class="glass-panel decision-card">
+          <h2>{lang === 'en' ? "Who chooses the name?" : "¿Quién elige el nombre?"}</h2>
+          <p>
+            {lang === 'en'
+              ? "The decision belongs to your family. The symbolic reading offers one more perspective to talk through your options."
+              : "La decisión es de tu familia. La lectura simbólica te ofrece una perspectiva más para conversar sobre tus opciones."}
+          </p>
+          <div class="decision-actions">
+            <a href={reserveWaUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              {lang === 'en' ? "Reserve my spot" : "Reservar mi participación"}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</Layout>
+
+<style>
+  .taller-main {
+    padding-bottom: 4rem;
+  }
+
+  .page-header {
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .hero-text-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .hero-text-col h1 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1.18;
+    margin: 0;
+  }
+
+  .lead {
+    font-size: 1.12rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .summary-box {
+    width: 100%;
+    padding: 1.35rem 1.5rem;
+    border-left: 4px solid var(--accent-gold, #f59e0b);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .summary-price {
+    color: var(--accent-yellow, #fbbf24);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .summary-modality {
+    color: var(--text-main);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.35rem;
+  }
+
+  .photo-frame {
+    padding: 0.65rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .hero-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: var(--radius-md);
+    display: block;
+  }
+
+  .details-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .step-card {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    border-top: 3px solid var(--accent-gold, #f59e0b);
+  }
+
+  .step-tag {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--accent-gold, #f59e0b);
+  }
+
+  .step-card p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .decision-card {
+    padding: 2.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    border-top: 3px solid var(--accent-orange, #ff6b35);
+  }
+
+  .decision-card h2 {
+    font-size: 1.8rem;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .decision-card p {
+    max-width: 680px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .decision-actions {
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-text-col h1 {
+      font-size: 2rem;
+    }
+
+    .hero-actions {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

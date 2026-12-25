@@ -1,0 +1,300 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+import { getLangFromUrl } from '../i18n/utils';
+
+const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
+const basePath = lang === 'en' ? '/en' : '';
+const getUrl = (path: string) => path === '/' && basePath ? basePath + '/' : basePath + path;
+
+const waUrl = "https://wa.me/51967747483?text=Hola%2C%20ARQUETIPOS.%20Me%20interesa%20el%20taller%20Arquetipos%20y%20Frecuencias.%20%C2%BFCu%C3%A1ndo%20se%20realiza%20y%20c%C3%B3mo%20puedo%20participar%3F";
+---
+
+<Layout
+  title={lang === 'en' ? "Archetypes and Frequencies | Primigenias 33" : "Arquetipos y Frecuencias | Primigenias 33"}
+  description={lang === 'en'
+    ? "Explore archetypes and numerical frequencies as tools for personal reflection. Open to therapists and the general public."
+    : "Explora los arquetipos y las frecuencias numéricas como herramientas de reflexión personal. Abierto a terapeutas y al público en general."}
+>
+  <Header />
+
+  <main class="taller-main">
+    <section class="page-header hero-bg-overlay">
+      <div class="container hero-grid scroll-reveal">
+        <div class="hero-text-col">
+          <span class="badge badge-gold">
+            {lang === 'en' ? "Workshop · Archetypes and Frequencies" : "Taller · Arquetipos y Frecuencias"}
+          </span>
+
+          <h1 class="text-gradient-flame">
+            {lang === 'en'
+              ? "Explore archetypes from Ontic Numerology"
+              : "Explora los arquetipos desde la Numerología Óntica"}
+          </h1>
+
+          <p class="lead">
+            {lang === 'en'
+              ? "What does a symbol suggest to you when you relate it to your own story? In this workshop we will explore archetypes and numerical frequencies as tools for personal reflection."
+              : "¿Qué te sugiere un símbolo cuando lo relacionas con tu propia historia? En este taller exploraremos los arquetipos y las frecuencias numéricas como herramientas de reflexión personal."}
+          </p>
+
+          <div class="hero-actions">
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              {lang === 'en' ? "Check dates and reserve" : "Consultar fechas y reservar"}
+            </a>
+            <a href={getUrl("/talleres/")} class="btn btn-secondary">
+              {lang === 'en' ? "Back to Workshops" : "Volver a Talleres"}
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-img-col">
+          <div class="glass-panel photo-frame breathing-glow">
+            <img
+              src="/images/taller-arquetipos-estudio.jpg"
+              alt={lang === 'en' ? "Archetypes and Frequencies - Study guides and worksheets" : "Arquetipos y Frecuencias - Material de estudio y fichas de trabajo"}
+              class="hero-photo"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container details-container">
+        <div class="info-two-col">
+          <article class="glass-panel info-card">
+            <h2>{lang === 'en' ? "Who is it for?" : "¿Para quién es?"}</h2>
+            <p>
+              {lang === 'en'
+                ? "The workshop is open to therapists and anyone interested in learning about this perspective. You can participate even if you do not work as a therapist."
+                : "El taller está abierto a terapeutas y a cualquier persona interesada en conocer esta perspectiva. Puedes participar aunque no trabajes como terapeuta."}
+            </p>
+          </article>
+
+          <article class="glass-panel info-card accent-card">
+            <h2>{lang === 'en' ? "How does it work?" : "¿Cómo se desarrolla?"}</h2>
+            <p>
+              {lang === 'en'
+                ? "Omar Zambrano leads two 90-minute sessions each via Google Meet. Sessions are live and are not recorded. You will receive a personalized PDF report."
+                : "Omar Zambrano dirige dos encuentros de 90 minutos cada uno por Google Meet. Las sesiones son en vivo y no quedan grabadas. Recibirás un informe personalizado en PDF."}
+            </p>
+            <div class="price-pill">
+              {lang === 'en' ? "Total workshop price S/ 150" : "Precio total del taller S/ 150"}
+            </div>
+            <div class="card-cta">
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+                {lang === 'en' ? "Check dates and reserve" : "Consultar fechas y reservar"}
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <article class="glass-panel continuity-card">
+          <div class="continuity-text">
+            <span class="badge badge-info">
+              {lang === 'en' ? "Continuity Benefit" : "Beneficio de Continuidad"}
+            </span>
+            <h2>{lang === 'en' ? "To keep learning" : "Para seguir aprendiendo"}</h2>
+            <p>
+              {lang === 'en'
+                ? "Your participation can give you access to the continuity benefit for the first level of the School."
+                : "Tu participación puede darte acceso al beneficio de continuidad para el primer nivel de la Escuela."}
+            </p>
+          </div>
+          <div class="continuity-action">
+            <a href={getUrl("/escuela#continuidad")} class="btn btn-secondary">
+              {lang === 'en' ? "View benefit conditions" : "Ver condiciones del beneficio"}
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</Layout>
+
+<style>
+  .taller-main {
+    padding-bottom: 4rem;
+  }
+
+  .page-header {
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .hero-text-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .hero-text-col h1 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1.18;
+    margin: 0;
+  }
+
+  .lead {
+    font-size: 1.12rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.35rem;
+  }
+
+  .photo-frame {
+    padding: 0.65rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .hero-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    display: block;
+  }
+
+  .details-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .info-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .info-card {
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-top: 3px solid var(--accent-gold, #f59e0b);
+  }
+
+  .accent-card {
+    border-top-color: var(--accent-orange, #ff6b35);
+  }
+
+  .info-card h2 {
+    font-size: 1.6rem;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .info-card p {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .price-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.5rem 1.15rem;
+    border-radius: 9999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: var(--accent-yellow, #fbbf24);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .card-cta {
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  .continuity-card {
+    padding: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    border-left: 4px solid var(--accent-gold, #f59e0b);
+  }
+
+  .continuity-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    max-width: 680px;
+  }
+
+  .continuity-text h2 {
+    font-size: 1.65rem;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .continuity-text p {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .continuity-action {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid,
+    .info-two-col {
+      grid-template-columns: 1fr;
+    }
+
+    .continuity-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-text-col h1 {
+      font-size: 2rem;
+    }
+
+    .hero-actions {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+  }
+</style>
