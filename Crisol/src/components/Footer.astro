@@ -1,6 +1,7 @@
 ---
-import { getLangFromUrl } from "../i18n/utils";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
 const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const basePath = lang === 'en' ? '/en' : '';
 const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + path;
 // Componente de Pie de Página institucional del Instituto Primigenias 33
@@ -13,19 +14,20 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
     <div class="footer-col">
       <h4>{lang === "en" ? "TRAINING" : "FORMACIÓN"}</h4>
       <ul class="footer-list">
-        <li><a href={getUrl("/consultoria/")}>{lang === "en" ? "Consulting" : "Consultoría"}</a></li>
-        <li><a href={getUrl("/numerologia/")}>{lang === "en" ? "Ontic Numerology" : "Numerología Óntica"}</a></li>
-        <li><a href={getUrl("/formaciones/")}>{lang === "en" ? "Training" : "Formación"}</a></li>
+        <li><a href={getUrl("/talleres/")}>{t("nav.workshops")}</a></li>
+        <li><a href={getUrl("/consultoria/")}>{t("nav.consulting")}</a></li>
+        <li><a href={getUrl("/formaciones/")}>{t("nav.school")}</a></li>
+        <li><a href={getUrl("/eventos/")}>{t("nav.mintaka")}</a></li>
       </ul>
     </div>
 
-    <!-- Columna 2: CONTACTO (Direcciones de Ejemplo) -->
+    <!-- Columna 2: CONTACTO -->
     <div class="footer-col">
       <h4>{lang === "en" ? "CONTACT" : "CONTACTO"}</h4>
       <address class="contact-info">
-        <p>{lang === "en" ? "Urb las viñas casa parque A - 17, Arequipa, Peru." : "Urb las viñas casa parque A – 17, Arequipa, Perú."}</p>
+        <p>{lang === "en" ? "Arequipa, Arequipa, Peru" : "Arequipa, Arequipa, Perú"}</p>
         <p><a href="tel:+51967747483">+51 967747483</a></p>
-        <p><a href="mailto:Primigenias33@gmail.com">Primigenias33@gmail.com</a></p>
+        <p><a href="mailto:primigenias33escuela@gmail.com">primigenias33escuela@gmail.com</a></p>
       </address>
     </div>
 

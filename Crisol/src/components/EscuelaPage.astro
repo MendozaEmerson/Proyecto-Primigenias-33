@@ -1,0 +1,285 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+import { getLangFromUrl } from '../i18n/utils';
+import { formacionesList } from '../data/formaciones';
+
+const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
+const basePath = lang === 'en' ? '/en' : '';
+const getUrl = (path: string) => path === '/' && basePath ? basePath + '/' : basePath + path;
+
+const formacionesListEn = [
+  {
+    id: "numerologia",
+    titulo: "SCHOOL OF ONTIC NUMEROLOGY",
+    imagen: "/images/numerologia-oficial.png",
+    desc: "We train professionals in frequency decoding through an innovative, deep ontic-base methodology. The program teaches you practically how to decode archetypal symbols, emotional matrices, and subconscious belief systems using birth names and dates to liberate your true Divine Potential. Training unfolds chronologically through independent levels, each awarding official institutional certification.",
+    link: "/en/numerologia/",
+    btnText: "Explore Training"
+  }
+];
+
+const items = lang === 'en' ? formacionesListEn : formacionesList;
+---
+
+<Layout
+  title={lang === 'en' ? "School & Courses | Primigenias 33 School" : "Escuela y Formaciones | Escuela Primigenias 33"}
+  description={lang === 'en'
+    ? "Explore our courses and trainings in Ontic Numerology at Primigenias 33 School."
+    : "Explora nuestros cursos y formaciones en Numerología Óntica de la Escuela Primigenias 33."}
+>
+  <Header />
+
+  <main class="formaciones-main">
+    <!-- Header Banner -->
+    <section class="page-header hero-bg-overlay">
+      <div class="container text-center scroll-reveal">
+        <span class="badge badge-gold">
+          {lang === 'en' ? "School of Ontic Numerology" : "Escuela de Numerología Óntica"}
+        </span>
+        <h1 class="page-title text-gradient-flame">
+          {lang === 'en' ? "OUR COURSES & ACADEMIC TRAININGS" : "NUESTROS CURSOS Y FORMACIONES"}
+        </h1>
+        <p class="lead">
+          {lang === 'en'
+            ? "Educational programs designed for self-discovery, personal transformation, and professional mastery in Ontic Sciences."
+            : "Propuestas educativas diseñadas para el autoconocimiento, la transformación personal y la capacitación profesional en Ciencias Ónticas."}
+        </p>
+      </div>
+    </section>
+
+    <!-- Sección Cursos -->
+    <section class="section pt-0">
+      <div class="container">
+        <div class="section-title text-center" style="margin-bottom: 2rem;">
+          <h2 style="font-size: 2.2rem; color: #fff;">{lang === 'en' ? "Courses" : "Cursos"}</h2>
+          <div style="width: 50px; height: 3px; background: var(--accent-gold); margin: 0.5rem auto 0;"></div>
+        </div>
+        <div class="formaciones-grid">
+          {items.map((item) => (
+            <article class="glass-panel formacion-card highlight-gold breathing-glow">
+              <div class="card-img-box">
+                <img src={item.imagen} alt={item.titulo} class="card-img" />
+              </div>
+              <div class="card-body-content">
+                <h3 class="card-title">{item.titulo}</h3>
+                <p class="card-desc">{item.desc}</p>
+                <div class="card-action-box">
+                  <a href={item.link} class="btn btn-primary btn-block">
+                    {item.btnText}
+                  </a>
+                  {item.id === "numerologia" && (
+                    <div style="margin-top: 1rem; font-size: 0.65rem; color: var(--accent-gold); text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.5rem; line-height: 1.3;">
+                      <strong>
+                        {lang === 'en'
+                          ? "Supported by Crisol Institute Ontic Sciences."
+                          : "Con el respaldo de Instituto Crisol Ciencias Onticas."}
+                      </strong><br/>
+                      {lang === 'en' ? "Ontic Numerology Method" : "Método Numerología Óntica"}<br/>
+                      Roberto Omar Ávila - Diana Andrea Braconi<br/>
+                      {lang === 'en' ? "All Rights Reserved" : "Derechos Reservados"}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Beneficio de Continuidad (#continuidad) -->
+    <section id="continuidad" class="section continuidad-section">
+      <div class="container">
+        <div class="glass-panel continuidad-card">
+          <span class="badge badge-info">
+            {lang === 'en' ? "Continuity Benefit" : "Beneficio de Continuidad"}
+          </span>
+          <h2>
+            {lang === 'en'
+              ? "From Workshops to the First Level of the School"
+              : "De los Talleres al Primer Nivel de la Escuela"}
+          </h2>
+          <p>
+            {lang === 'en'
+              ? "If you already participated in any of our live workshops (Your Baby's Name, Entrepreneurial Frequency 33, or Archetypes and Frequencies), you can receive a S/ 100 discount when enrolling in the First Level of the School of Ontic Numerology (regular investment: S/ 300 per month for 3 months, S/ 900 total)."
+              : "Si ya participaste en alguno de nuestros talleres en vivo (El Nombre del Bebé, Frecuencia Emprendedora 33 o Arquetipos y Frecuencias), puedes acceder a S/ 100 de descuento al inscribirte en el Primer Nivel de la Escuela de Numerología Óntica (inversión regular: S/ 300 al mes durante 3 meses, S/ 900 en total)."}
+          </p>
+          <p class="continuidad-note">
+            {lang === 'en'
+              ? "Check the applicable conditions with our team before completing your enrollment."
+              : "Consulta las condiciones vigentes con nuestro equipo antes de realizar tu inscripción."}
+          </p>
+          <div class="continuidad-actions">
+            <a href={getUrl("/numerologia/primer-nivel/")} class="btn btn-primary">
+              {lang === 'en' ? "View First Level" : "Ver Primer Nivel"}
+            </a>
+            <a href={getUrl("/contacto/")} class="btn btn-secondary">
+              {lang === 'en' ? "Check conditions" : "Consultar condiciones"}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppButton />
+</Layout>
+
+<style>
+  .formaciones-main {
+    padding-bottom: 4rem;
+  }
+
+  .page-header {
+    padding: 5rem 1rem 3.5rem 1rem;
+    text-align: center;
+  }
+
+  .page-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    margin: 0.75rem 0;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 750px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .formaciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    max-width: 1240px;
+    margin: 0 auto;
+    justify-content: center;
+  }
+
+  .formacion-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+    border-radius: var(--radius-lg);
+    max-width: 420px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .card-img-box {
+    height: 195px;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+    border-bottom: 2px solid var(--accent-orange, #ff6b35);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .formacion-card:hover .card-img {
+    transform: scale(1.06);
+  }
+
+  .card-body-content {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 1rem;
+  }
+
+  .card-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .card-action-box {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  .btn-block {
+    width: 100%;
+  }
+
+  .pt-0 {
+    padding-top: 0 !important;
+  }
+
+  .continuidad-section {
+    padding-top: 2rem;
+    scroll-margin-top: 120px;
+  }
+
+  .continuidad-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    border-left: 4px solid var(--accent-gold, #f59e0b);
+  }
+
+  .continuidad-card h2 {
+    font-size: 1.8rem;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .continuidad-card p {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .continuidad-note {
+    color: var(--accent-gold, #f59e0b) !important;
+    font-weight: 600;
+    font-size: 0.95rem !important;
+  }
+
+  .continuidad-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .page-title {
+      font-size: 2rem;
+    }
+    .formaciones-grid {
+      grid-template-columns: 1fr;
+    }
+    .continuidad-card {
+      padding: 1.75rem;
+    }
+  }
+</style>

@@ -23,7 +23,7 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
     <nav class="nav-links">
       <a href={getUrl("/talleres/")} class={cleanPath.startsWith("/talleres") ? "active" : ""}>{t("nav.workshops")}</a>
       <a href={getUrl("/consultoria/")} class={cleanPath.startsWith("/consultoria") || cleanPath.startsWith("/consultorio") ? "active" : ""}>{t("nav.consulting")}</a>
-      <a href={getUrl("/formaciones/")} class={cleanPath.startsWith("/formaciones") ? "active" : ""}>{t("nav.school")}</a>
+      <a href={getUrl("/formaciones/")} class={cleanPath.startsWith("/formaciones") || cleanPath.startsWith("/escuela") ? "active" : ""}>{t("nav.school")}</a>
       <a href={getUrl("/eventos/")} class={cleanPath.startsWith("/eventos") ? "active" : ""}>{t("nav.mintaka")}</a>
       <a href={getUrl("/nosotros/")} class={cleanPath.startsWith("/nosotros") ? "active" : ""}>{t("nav.about")}</a>
       <a href={getUrl("/contacto/")} class={cleanPath.startsWith("/contacto") ? "active" : ""}>{t("nav.contact")}</a>
@@ -57,7 +57,7 @@ const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + 
       </div>
       <a href={getUrl("/talleres/")} class={cleanPath.startsWith("/talleres") ? "active" : ""}>{t("nav.workshops")}</a>
       <a href={getUrl("/consultoria/")} class={cleanPath.startsWith("/consultoria") || cleanPath.startsWith("/consultorio") ? "active" : ""}>{t("nav.consulting")}</a>
-      <a href={getUrl("/formaciones/")} class={cleanPath.startsWith("/formaciones") ? "active" : ""}>{t("nav.school")}</a>
+      <a href={getUrl("/formaciones/")} class={cleanPath.startsWith("/formaciones") || cleanPath.startsWith("/escuela") ? "active" : ""}>{t("nav.school")}</a>
       <a href={getUrl("/eventos/")} class={cleanPath.startsWith("/eventos") ? "active" : ""}>{t("nav.mintaka")}</a>
       <a href={getUrl("/nosotros/")} class={cleanPath.startsWith("/nosotros") ? "active" : ""}>{t("nav.about")}</a>
       <a href={getUrl("/contacto/")} class={cleanPath.startsWith("/contacto") ? "active" : ""}>{t("nav.contact")}</a>
