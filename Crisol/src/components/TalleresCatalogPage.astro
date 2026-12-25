@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import WhatsAppButton from './WhatsAppButton.astro';
 import { getLangFromUrl } from '../i18n/utils';
 
 const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
@@ -46,10 +45,10 @@ const secondaryWorkshops = lang === 'en'
 ---
 
 <Layout
-  title={lang === 'en' ? "Workshops | Primigenias 33" : "Talleres | Primigenias 33"}
+  title={lang === 'en' ? "Workshops | Online Ontic Numerology Workshops | Primigenias 33" : "Talleres | Talleres online de Numerología Óntica | Primigenias 33"}
   description={lang === 'en'
-    ? "Three workshops to explore Ontic Numerology. Two 90-minute live sessions via Google Meet and a personalized PDF report."
-    : "Tres talleres para explorar la Numerología Óntica. Dos encuentros de 90 minutos por Google Meet e informe personalizado en PDF."}
+    ? "Three online workshops via Google Meet with Omar Zambrano. Two 90-minute live sessions and personalized PDF report. S/ 150 per workshop."
+    : "Tres talleres online por Google Meet con Omar Zambrano. Dos encuentros de 90 minutos e informe personalizado en PDF. S/ 150 por taller."}
 >
   <Header />
 
@@ -173,7 +172,6 @@ const secondaryWorkshops = lang === 'en'
   </main>
 
   <Footer />
-  <WhatsAppButton />
 </Layout>
 
 <style>

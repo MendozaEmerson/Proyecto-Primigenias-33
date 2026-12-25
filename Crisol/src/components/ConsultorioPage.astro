@@ -1,0 +1,474 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getLangFromUrl } from '../i18n/utils';
+
+const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
+const basePath = lang === 'en' ? '/en' : '';
+const getUrl = (path: string) => path === '/' && basePath ? basePath + '/' : basePath + path;
+
+const waConsultUrl = "https://wa.me/51967747483?text=Hola%2C%20CONSULTA.%20Me%20interesa%20la%20consulta%20privada%20de%20S%2F%20150.%20%C2%BFQu%C3%A9%20horarios%20tienes%20disponibles%3F";
+
+const startingPoints = lang === 'en'
+  ? [
+      {
+        title: "Understanding and self-knowledge",
+        question: "What patterns do I recognize in the way I react?"
+      },
+      {
+        title: "Managing pain and discomfort",
+        question: "What meaning does the change I am going through hold for me?"
+      },
+      {
+        title: "Relationships and interaction with your environment",
+        question: "How do I communicate my boundaries in my relationships?"
+      },
+      {
+        title: "Future and decision-making",
+        question: "What do I want to keep in mind before choosing my next step?"
+      }
+    ]
+  : [
+      {
+        title: "Comprensión y autoconocimiento",
+        question: "¿Qué patrones reconozco en mi forma de reaccionar?"
+      },
+      {
+        title: "Gestión del dolor y el malestar",
+        question: "¿Qué significado tiene para mí el cambio que estoy viviendo?"
+      },
+      {
+        title: "Relaciones e interacción con el entorno",
+        question: "¿Cómo comunico mis límites en mis relaciones?"
+      },
+      {
+        title: "Futuro y toma de decisiones",
+        question: "¿Qué quiero tener en cuenta antes de elegir mi próximo paso?"
+      }
+    ];
+---
+
+<Layout
+  title={lang === 'en' ? "Private Consultation 1:1 | Ontic Numerology | Primigenias 33" : "Consultorio 1:1 | Consulta privada de Numerología Óntica | Primigenias 33"}
+  description={lang === 'en'
+    ? "Individual consultation with Omar Zambrano via Google Meet (up to 60 minutes). Includes a personalized PDF numerological chart during the session. S/ 150."
+    : "Consulta individual por Google Meet con Omar Zambrano (hasta 60 minutos). Incluye mapa numerológico personalizado en PDF durante la sesión. S/ 150."}
+>
+  <Header />
+
+  <main class="consultorio-main">
+    <!-- Hero con oferta única y foto de Omar en videollamada -->
+    <section class="page-header hero-bg-overlay">
+      <div class="container hero-grid scroll-reveal">
+        <div class="hero-text-col">
+          <span class="badge badge-gold">
+            {lang === 'en' ? "1:1 Clinic · Individual Session" : "Consultorio 1:1 · Sesión Individual"}
+          </span>
+
+          <h1 class="text-gradient-flame">
+            {lang === 'en'
+              ? "A private consultation to talk about what matters to you today"
+              : "Una consulta privada para hablar de lo que hoy te importa"}
+          </h1>
+
+          <p class="lead">
+            {lang === 'en'
+              ? "You choose the topic. In an individual conversation with Omar Zambrano, you will explore your situation from Ontic Numerology. During the session you will receive your personalized numerological chart in PDF."
+              : "Tú eliges el tema. En una conversación individual con Omar Zambrano, explorarás tu situación desde la Numerología Óntica. Durante la sesión recibirás tu mapa numerológico personalizado en PDF."}
+          </p>
+
+          <div class="glass-panel offer-box">
+            <p class="offer-headline">
+              {lang === 'en'
+                ? "S/ 150 · Google Meet · Up to 60 minutes"
+                : "S/ 150 · Google Meet · Hasta 60 minutos"}
+            </p>
+            <p class="offer-note">
+              {lang === 'en'
+                ? "The consultation may end earlier depending on the topic and your needs."
+                : "La consulta puede terminar antes, según el tema y tus necesidades."}
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href={waConsultUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              {lang === 'en' ? "Check schedule with Omar" : "Consultar horarios con Omar"}
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-img-col">
+          <div class="glass-panel photo-frame breathing-glow">
+            <img
+              src="/images/consultorio-videollamada.jpg"
+              alt={lang === 'en' ? "Omar Zambrano in an online video consultation" : "Omar Zambrano en consulta privada por videollamada"}
+              class="hero-photo"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuatro posibles puntos de partida -->
+    <section class="section">
+      <div class="container content-container">
+        <div class="section-title text-center">
+          <h2>{lang === 'en' ? "Four possible starting points" : "Cuatro posibles puntos de partida"}</h2>
+          <p>
+            {lang === 'en'
+              ? "These questions are examples. You can bring any other personal topic."
+              : "Estas preguntas son ejemplos. Puedes traer cualquier otro tema personal."}
+          </p>
+        </div>
+
+        <div class="points-grid">
+          {startingPoints.map((item) => (
+            <article class="glass-panel point-card">
+              <h3>{item.title}</h3>
+              <p>{item.question}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="glass-panel disclaimer-box">
+          <p>
+            {lang === 'en'
+              ? "The numerological reading is a tool for personal reflection. It does not replace medical, psychological, or psychiatric care."
+              : "La lectura numerológica es una herramienta de reflexión personal. No sustituye la atención médica, psicológica o psiquiátrica."}
+          </p>
+        </div>
+
+        <!-- Ejemplo de mapa numerológico con datos ficticios -->
+        <article class="glass-panel sample-chart-card">
+          <div class="sample-chart-info">
+            <span class="badge badge-gold">
+              {lang === 'en' ? "Sample PDF Deliverable · Fictitious Data" : "Ejemplo de entrega en PDF · Datos ficticios"}
+            </span>
+            <h2>
+              {lang === 'en'
+                ? "Illustrative example of your numerological chart"
+                : "Ejemplo ilustrativo de tu mapa numerológico"}
+            </h2>
+            <p>
+              {lang === 'en'
+                ? "During the video call, Omar shares and hands over a structured PDF summary tailored to the topic you bring. Below is an illustrative example using completely fictitious data."
+                : "Durante la videollamada, Omar te comparte y entrega un mapa estructurado en PDF adaptado al tema que traigas. Aquí ves un formato referencial con datos completamente ficticios."}
+            </p>
+            <div class="sample-pillars">
+              <div class="pillar-chip">
+                <span class="pillar-label">{lang === 'en' ? "Example Name" : "Nombre de ejemplo"}</span>
+                <strong>Lucía Elena Mendoza Ríos</strong>
+              </div>
+              <div class="pillar-chip">
+                <span class="pillar-label">{lang === 'en' ? "Fictitious Date" : "Fecha ficticia"}</span>
+                <strong>14 / 05 / 1992</strong>
+              </div>
+              <div class="pillar-chip">
+                <span class="pillar-label">{lang === 'en' ? "Reference Axes" : "Ejes referenciales"}</span>
+                <strong>{lang === 'en' ? "Essence 5 · Mission 4 · Cycle 9" : "Esencia 5 · Misión 4 · Ciclo 9"}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="sample-chart-diagram" aria-label={lang === 'en' ? "Illustrative numerological chart with fictitious data" : "Diagrama ilustrativo de mapa numerológico con datos ficticios"}>
+            <svg viewBox="0 0 320 260" class="chart-svg" role="img">
+              <circle cx="160" cy="130" r="98" fill="none" stroke="rgba(255, 189, 89, 0.35)" stroke-width="1.5" stroke-dasharray="5 5" />
+              <circle cx="160" cy="130" r="64" fill="rgba(8, 13, 33, 0.65)" stroke="#FFBD59" stroke-width="2" />
+              <polygon points="160,38 242,178 78,178" fill="none" stroke="rgba(255, 248, 232, 0.45)" stroke-width="1.5" />
+              <line x1="160" y1="32" x2="160" y2="228" stroke="rgba(255, 189, 89, 0.35)" stroke-width="1.2" />
+              <line x1="62" y1="130" x2="258" y2="130" stroke="rgba(255, 189, 89, 0.35)" stroke-width="1.2" />
+
+              <circle cx="160" cy="38" r="18" fill="#10112E" stroke="#FFBD59" stroke-width="2" />
+              <text x="160" y="44" text-anchor="middle" fill="#FFBD59" font-size="14" font-weight="700">5</text>
+
+              <circle cx="242" cy="178" r="18" fill="#10112E" stroke="#FFBD59" stroke-width="2" />
+              <text x="242" y="184" text-anchor="middle" fill="#FFBD59" font-size="14" font-weight="700">4</text>
+
+              <circle cx="78" cy="178" r="18" fill="#10112E" stroke="#FFBD59" stroke-width="2" />
+              <text x="78" y="184" text-anchor="middle" fill="#FFBD59" font-size="14" font-weight="700">9</text>
+
+              <text x="160" y="124" text-anchor="middle" fill="#FFF8E8" font-size="11" font-weight="600">DATOS FICTICIOS</text>
+              <text x="160" y="144" text-anchor="middle" fill="#FFBD59" font-size="22" font-weight="800">33</text>
+              <text x="160" y="246" text-anchor="middle" fill="#E8E0CC" font-size="11">Lucía Mendoza · 14/05/1992</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Continuidad -->
+        <article class="glass-panel continuity-card">
+          <div class="continuity-text">
+            <span class="badge badge-info">
+              {lang === 'en' ? "Continuity Benefit" : "Beneficio de Continuidad"}
+            </span>
+            <p>
+              {lang === 'en'
+                ? "If after your consultation you wish to study at the School, you can access the S/ 100 continuity benefit for the first level."
+                : "Si después de tu consulta deseas estudiar en la Escuela, puedes acceder al beneficio de continuidad de S/ 100 para el primer nivel."}
+            </p>
+          </div>
+          <div class="continuity-action">
+            <a href={getUrl("/escuela#continuidad")} class="btn btn-secondary">
+              {lang === 'en' ? "Explore continuity benefit" : "Conocer el beneficio de continuidad"}
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .consultorio-main {
+    padding-bottom: 4rem;
+  }
+
+  .page-header {
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .hero-text-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .hero-text-col h1 {
+    font-size: 2.7rem;
+    font-weight: 800;
+    line-height: 1.18;
+    margin: 0;
+  }
+
+  .lead {
+    font-size: 1.12rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .offer-box {
+    width: 100%;
+    padding: 1.35rem 1.5rem;
+    border-left: 4px solid var(--accent-gold, #f59e0b);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .offer-headline {
+    color: var(--accent-yellow, #fbbf24);
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .offer-note {
+    color: var(--text-main);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .hero-actions {
+    margin-top: 0.35rem;
+  }
+
+  .photo-frame {
+    padding: 0.65rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .hero-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: var(--radius-md);
+    display: block;
+  }
+
+  .content-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .points-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .point-card {
+    padding: 2rem;
+    border-top: 3px solid var(--accent-gold, #f59e0b);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .point-card h3 {
+    font-size: 1.3rem;
+    color: var(--accent-gold, #f59e0b);
+    margin: 0;
+  }
+
+  .point-card p {
+    font-size: 1.05rem;
+    color: #ffffff;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .disclaimer-box {
+    padding: 1.35rem 1.75rem;
+    border-left: 3px solid var(--text-dim, #94a3b8);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .disclaimer-box p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .sample-chart-card {
+    padding: 2.25rem;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: center;
+    border-left: 4px solid var(--accent-gold, #ffbd59);
+  }
+
+  .sample-chart-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .sample-chart-info h2 {
+    font-size: 1.55rem;
+    margin: 0;
+    color: var(--text-main);
+  }
+
+  .sample-chart-info p {
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .sample-pillars {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .pillar-chip {
+    background: rgba(8, 13, 33, 0.72);
+    border: 1px solid rgba(255, 189, 89, 0.25);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .pillar-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-gold);
+    font-weight: 700;
+  }
+
+  .pillar-chip strong {
+    font-size: 0.92rem;
+    color: var(--text-main);
+  }
+
+  .sample-chart-diagram {
+    background: rgba(8, 13, 33, 0.85);
+    border: 1px solid rgba(255, 189, 89, 0.28);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .chart-svg {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+  }
+
+  .continuity-card {
+    padding: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    border-left: 4px solid var(--accent-gold, #f59e0b);
+  }
+
+  .continuity-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    max-width: 640px;
+  }
+
+  .continuity-text p {
+    color: var(--text-main);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .continuity-action {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid,
+    .points-grid,
+    .sample-chart-card {
+      grid-template-columns: 1fr;
+    }
+
+    .sample-pillars {
+      grid-template-columns: 1fr;
+    }
+
+    .continuity-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-text-col h1 {
+      font-size: 2rem;
+    }
+  }
+</style>

@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import WhatsAppButton from './WhatsAppButton.astro';
 import { getLangFromUrl } from '../i18n/utils';
 
 const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
@@ -13,10 +12,10 @@ const waUrl = "https://wa.me/51967747483?text=Hola%2C%20EMPRENDIMIENTO.%20Me%20i
 ---
 
 <Layout
-  title={lang === 'en' ? "Entrepreneurial Frequency 33 | Primigenias 33" : "Frecuencia Emprendedora 33 | Primigenias 33"}
+  title={lang === 'en' ? "Entrepreneurial Frequency 33 | Online Workshop | Primigenias 33" : "Frecuencia Emprendedora 33 | Taller online de Primigenias 33"}
   description={lang === 'en'
-    ? "Explore the symbolic meaning of your venture's name, its identity, and the purpose you want to communicate."
-    : "Explora el significado simbólico del nombre de tu emprendimiento, su identidad y el propósito que quieres comunicar."}
+    ? "Explore your venture's name and brand identity in two Google Meet sessions. Includes personalized PDF report. S/ 150. Check dates on WhatsApp."
+    : "Explora el nombre e identidad de tu emprendimiento en dos encuentros por Google Meet. Incluye informe personalizado en PDF. S/ 150. Consulta fechas por WhatsApp."}
 >
   <Header />
 
@@ -115,7 +114,6 @@ const waUrl = "https://wa.me/51967747483?text=Hola%2C%20EMPRENDIMIENTO.%20Me%20i
   </main>
 
   <Footer />
-  <WhatsAppButton />
 </Layout>
 
 <style>

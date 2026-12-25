@@ -1,207 +1,295 @@
 ---
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
-const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const basePath = lang === 'en' ? '/en' : '';
-const getUrl = (path) => path === '/' && basePath ? basePath + '/' : basePath + path;
-// Componente de Pie de Página institucional del Instituto Primigenias 33
+import { getLangFromUrl } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const isEn = lang === "en";
+const getUrl = (path: string) => (isEn ? `/en${path}` : path);
+
+const currentYear = new Date().getFullYear();
+
+const primaryLinks = isEn
+  ? [
+      { label: "Workshops", href: getUrl("/talleres/") },
+      { label: "Consultation", href: getUrl("/consultorio/") },
+      { label: "School", href: getUrl("/escuela/") },
+      { label: "Mintaka TerraLab", href: getUrl("/mintaka/") },
+    ]
+  : [
+      { label: "Talleres", href: getUrl("/talleres/") },
+      { label: "Consultorio", href: getUrl("/consultorio/") },
+      { label: "Escuela", href: getUrl("/escuela/") },
+      { label: "Mintaka TerraLab", href: getUrl("/mintaka/") },
+    ];
+
+const institutionalLinks = isEn
+  ? [
+      { label: "Contact", href: getUrl("/contacto/") },
+      { label: "About", href: getUrl("/nosotros/") },
+      { label: "Virtual Campus", href: getUrl("/campus/") },
+      { label: "Privacy", href: getUrl("/privacidad/") },
+    ]
+  : [
+      { label: "Contacto", href: getUrl("/contacto/") },
+      { label: "Nosotros", href: getUrl("/nosotros/") },
+      { label: "Aula virtual", href: getUrl("/campus/") },
+      { label: "Privacidad", href: getUrl("/privacidad/") },
+    ];
 ---
 
-<footer class="footer">
-  <div class="container footer-content">
-    
-    <!-- Columna 1: FORMACIÓN -->
-    <div class="footer-col">
-      <h4>{lang === "en" ? "TRAINING" : "FORMACIÓN"}</h4>
-      <ul class="footer-list">
-        <li><a href={getUrl("/talleres/")}>{t("nav.workshops")}</a></li>
-        <li><a href={getUrl("/consultoria/")}>{t("nav.consulting")}</a></li>
-        <li><a href={getUrl("/formaciones/")}>{t("nav.school")}</a></li>
-        <li><a href={getUrl("/eventos/")}>{t("nav.mintaka")}</a></li>
-      </ul>
-    </div>
-
-    <!-- Columna 2: CONTACTO -->
-    <div class="footer-col">
-      <h4>{lang === "en" ? "CONTACT" : "CONTACTO"}</h4>
-      <address class="contact-info">
-        <p>{lang === "en" ? "Arequipa, Arequipa, Peru" : "Arequipa, Arequipa, Perú"}</p>
-        <p><a href="tel:+51967747483">+51 967747483</a></p>
-        <p><a href="mailto:primigenias33escuela@gmail.com">primigenias33escuela@gmail.com</a></p>
-      </address>
-    </div>
-
-    <!-- Columna 3: Filosofía -->
-    <div class="footer-col" style="flex: 1.5;">
-      <p style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.6; font-style: italic;">
-        {lang === "en" ? "Allin kawsay is the state of illumination and vibrational health achieved by synchronizing the three centers of the Being—the heart (Munay), the mind (Yachay), and the body (Llank'ay)—with the living pulse of the cosmos (Pacha). It is the mystical experience of recognizing oneself as an inseparable thread of the fabric of existence, where individual well-being is a direct reflection of harmony with Mother Earth (Pachamama), the ancestors, and the community environment." : "Allin kawsay es el estado de iluminación y salud vibracional que se alcanza al sincronizar los tres centros del Ser —el corazón (Munay), la mente (Yachay) y el cuerpo (Llank'ay)— con el pulso vivo del cosmos (Pacha). Es la vivencia mística de reconocerse como una hebra inseparable del tejido de la existencia, donde el bienestar individual es un reflejo directo de la armonía con la Madre Tierra (Pachamama), los ancestros y el entorno comunitario."}
+<footer class="footer-section">
+  <div class="container footer-grid">
+    <div class="footer-brand-col">
+      <a href={getUrl("/")} class="footer-brand-link">
+        <img src="/images/logo-1-clean.png" alt="Primigenias 33" class="footer-logo" />
+        <div>
+          <p class="footer-brand-title">PRIMIGENIAS 33</p>
+          <p class="footer-brand-sub">
+            {isEn
+              ? "School and Clinic of Ontic Numerology"
+              : "Escuela y Consultorio de Numerología Óntica"}
+          </p>
+        </div>
+      </a>
+      <p class="footer-motto">
+        {isEn ? "Knowledge begins within you." : "El conocimiento comienza en tu interior."}
       </p>
     </div>
 
-    <!-- Columna 4: LOGO OFICIAL Y CONTADOR DE VISITAS -->
-    <div class="footer-col logo-col">
-      <div class="official-logo-wrapper">
-        <img src="/images/logo-1-clean.png" alt={lang === "en" ? "Primigenias 33 - School and Clinic of Ontic Numerology" : "Primigenias 33 - Escuela y Consultorio de Numerología Óntica"} class="official-logo-img" />
-        <div class="logo-title-group">
-          <span class="logo-brand-text">PRIMIGENIAS 33</span>
-          <span class="logo-sub-text">{lang === "en" ? "School and Clinic of Ontic Numerology" : "Escuela y Consultorio de Numerología Óntica"}</span>
-        </div>
-      </div>
-
+    <div class="footer-links-col">
+      <h4>{isEn ? "Programs & Spaces" : "Formación"}</h4>
+      <nav aria-label={isEn ? "Primary sections" : "Secciones principales"}>
+        <ul class="footer-nav-list">
+          {primaryLinks.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
     </div>
 
+    <div class="footer-links-col">
+      <h4>{isEn ? "Institution" : "Institución"}</h4>
+      <nav aria-label={isEn ? "Institutional links" : "Enlaces institucionales"}>
+        <ul class="footer-nav-list">
+          {institutionalLinks.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-contact-col">
+      <h4>{isEn ? "Contact" : "Contacto"}</h4>
+      <p class="footer-meta-line">
+        {isEn ? "Arequipa, Peru" : "Arequipa, Perú"} ·{" "}
+        <a
+          href="https://wa.me/51967747483"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp +51 967 747 483
+        </a>
+      </p>
+      <p class="footer-meta-line">
+        <a href="mailto:primigenias33escuela@gmail.com">primigenias33escuela@gmail.com</a>
+      </p>
+      <div class="footer-social-row">
+        <a
+          href="https://www.instagram.com/primigenias33escuela/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-pill"
+        >
+          Instagram @primigenias33escuela
+        </a>
+        <a
+          href="https://www.facebook.com/primigenias33escuela/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-pill"
+        >
+          Facebook @primigenias33escuela
+        </a>
+      </div>
+    </div>
   </div>
 
-  <div class="container footer-bottom">
-    <p>&copy; {new Date().getFullYear()} {lang === "en" ? "Primigenias 33 — School and Clinic of Ontic Numerology. " : "Primigenias 33 — Escuela y Consultorio de Numerología Óntica. "}{lang === "en" ? "All rights reserved." : "Todos los derechos reservados."}</p>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>
+        © <span data-current-year>{currentYear}</span> Primigenias 33.{" "}
+        {isEn ? "All rights reserved." : "Todos los derechos reservados."}
+      </p>
+    </div>
   </div>
 </footer>
 
+<script>
+  const yearEl = document.querySelector("[data-current-year]");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+</script>
+
 <style>
-  .footer {
-    background: linear-gradient(180deg, #0f0a07 0%, #09090c 100%);
-    color: #f8fafc;
-    border-top: 2px solid var(--accent-orange, #ff6b35);
-    box-shadow: 0 -4px 20px rgba(230, 81, 0, 0.12);
-    padding: 3.5rem 0 2rem 0;
-    margin-top: 4rem;
+  .footer-section {
+    background: #10112e;
+    border-top: 1px solid rgba(255, 189, 89, 0.25);
+    padding: 3.75rem 0 0;
+    color: #fff8e8;
   }
 
-  .footer-content {
+  .footer-grid {
     display: grid;
-    grid-template-columns: 1fr 1.3fr 1.3fr 1.2fr;
+    grid-template-columns: 1.35fr 0.85fr 0.85fr 1.25fr;
     gap: 2.5rem;
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 3rem;
+    align-items: start;
   }
 
-  .footer-col h4 {
-    font-size: 0.95rem;
-    font-weight: 800;
-    margin-bottom: 1.2rem;
-    color: #ffffff;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+  .footer-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-decoration: none;
+    margin-bottom: 0.9rem;
   }
 
-  .footer-list {
-    list-style: none;
-    padding: 0;
+  .footer-logo {
+    height: 46px;
+    width: auto;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px rgba(255, 189, 89, 0.45));
+  }
+
+  .footer-brand-title {
     margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #fff8e8;
+    line-height: 1.2;
+  }
+
+  .footer-brand-sub {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    color: #ffbd59;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .footer-motto {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #e8e0cc;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .footer-links-col h4,
+  .footer-contact-col h4 {
+    margin: 0 0 0.9rem;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #ffbd59;
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  .footer-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
   }
 
-  .footer-list a {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.875rem;
+  .footer-nav-list a {
+    font-size: 0.96rem;
+    color: #fff8e8;
     text-decoration: none;
+    transition: color 0.2s ease;
+    display: inline-block;
+    padding: 0.15rem 0;
+  }
+
+  .footer-nav-list a:hover {
+    color: #ffbd59;
+  }
+
+  .footer-meta-line {
+    margin: 0 0 0.55rem;
+    font-size: 0.96rem;
+    color: #e8e0cc;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-meta-line a {
+    color: #fff8e8;
+    text-decoration: none;
+    font-weight: 600;
     transition: color 0.2s ease;
   }
 
-  .footer-list a:hover {
-    color: var(--accent-orange, #ff6b35);
+  .footer-meta-line a:hover {
+    color: #ffbd59;
   }
 
-  .contact-info {
-    font-style: normal;
+  .footer-social-row {
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.7);
-    line-height: 1.5;
+    margin-top: 0.85rem;
   }
 
-  .contact-info a {
-    color: rgba(255, 255, 255, 0.7);
+  .social-pill {
+    font-size: 0.92rem;
+    color: #ffbd59;
     text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .contact-info a:hover {
-    color: var(--accent-gold, #ffb703);
-  }
-
-  .footer-quote {
-    font-style: italic;
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.75);
-    line-height: 1.6;
-    margin: 0;
-    border-left: 2px solid var(--accent-gold, #ffb703);
-    padding-left: 0.85rem;
-  }
-
-  /* Columna Logo Oficial y Contador */
-  .logo-col {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-
-  .official-logo-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-  }
-
-  .official-logo-img {
-    height: 64px;
-    width: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.5)) drop-shadow(0 0 4px rgba(234, 88, 12, 0.4));
-  }
-
-  .logo-title-group {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .logo-brand-text {
-    font-family: var(--font-serif, 'Cinzel', serif);
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: 0.03em;
-    background: linear-gradient(90deg, #dc2626 0%, #ea580c 20%, #f59e0b 40%, #10b981 60%, #06b6d4 80%, #a855f7 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    line-height: 1.1;
-  }
-
-  .logo-sub-text {
-    font-family: var(--font-body);
-    font-size: 0.65rem;
     font-weight: 600;
-    color: #ffffff;
-    letter-spacing: 0.03em;
-    opacity: 0.9;
+    transition: color 0.2s ease;
+    display: inline-block;
+    padding: 0.15rem 0;
   }
 
-
+  .social-pill:hover {
+    color: #fff8e8;
+    text-decoration: underline;
+  }
 
   .footer-bottom {
-    padding-top: 1.5rem;
+    background: #080d21;
+    border-top: 1px solid rgba(255, 189, 89, 0.2);
+    padding: 1.25rem 0;
     text-align: center;
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.5);
   }
 
-  @media (max-width: 900px) {
-    .footer-content {
+  .footer-bottom p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #e8e0cc;
+  }
+
+  @media (max-width: 980px) {
+    .footer-grid {
       grid-template-columns: 1fr 1fr;
       gap: 2rem;
     }
-    .logo-col {
-      align-items: flex-start;
-    }
   }
 
-  @media (max-width: 600px) {
-    .footer-content {
+  @media (max-width: 640px) {
+    .footer-section {
+      padding-top: 2.75rem;
+    }
+
+    .footer-grid {
       grid-template-columns: 1fr;
+      gap: 1.75rem;
+      padding-bottom: 2.25rem;
     }
   }
 </style>

@@ -1,0 +1,337 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getLangFromUrl } from '../i18n/utils';
+
+const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
+
+const waInicioUrl = "https://wa.me/51967747483?text=Hola%2C%20INICIO.%20Quisiera%20orientaci%C3%B3n%20sobre%20las%20actividades%20de%20Primigenias%2033.";
+const waCampusUrl = "https://wa.me/51967747483?text=Hola%2C%20CAMPUS.%20Necesito%20orientaci%C3%B3n%20para%20ingresar%20al%20aula%20virtual.";
+---
+
+<Layout
+  title={lang === 'en' ? "Contact & Hours · WhatsApp +51 967 747 483 | Primigenias 33" : "Contacto y Horarios | Primigenias 33"}
+  description={lang === 'en'
+    ? "Reservations and guidance exclusively via WhatsApp +51 967 747 483. Peru Time hours, institutional email primigenias33escuela@gmail.com and campus help. Arequipa, Peru."
+    : "Reservas e inscripciones exclusivamente por WhatsApp +51 967 747 483. Horarios en hora de Perú, correo institucional y ayuda para el campus. Arequipa, Perú."}
+  showFloatingWhatsApp={false}
+>
+  <div class="hero-bg-contact">
+    <Header />
+    <section class="page-header">
+      <div class="container text-center scroll-reveal">
+        <span class="badge badge-gold">
+          {lang === 'en' ? "Direct WhatsApp Assistance" : "Atención Directa por WhatsApp"}
+        </span>
+        <h1>{lang === 'en' ? "How can we help you?" : "¿Cómo podemos ayudarte?"}</h1>
+        <p class="lead">
+          {lang === 'en'
+            ? "Write to us to choose a workshop, book a private consultation, request the School syllabus, or learn about upcoming Mintaka TerraLab trips."
+            : "Escríbenos para elegir un taller, reservar una consulta privada, solicitar el programa de la Escuela o conocer las próximas salidas de Mintaka TerraLab."}
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <main class="contacto-main">
+    <section class="section">
+      <div class="container contact-stack">
+
+        <!-- Tarjeta Principal de WhatsApp (Prioridad) -->
+        <article class="glass-panel whatsapp-priority-card breathing-glow">
+          <div class="wa-content">
+            <span class="wa-number-label">WhatsApp +51 967 747 483</span>
+            <h2>
+              {lang === 'en'
+                ? "Reservations, registrations, and payments"
+                : "Reservas, inscripciones y coordinaciones de pago"}
+            </h2>
+            <p>
+              {lang === 'en'
+                ? "Reservations, registrations, and payment arrangements are handled exclusively via WhatsApp."
+                : "Las reservas, inscripciones y coordinaciones de pago se realizan exclusivamente por WhatsApp."}
+            </p>
+          </div>
+          <div class="wa-action">
+            <a href={waInicioUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              {lang === 'en' ? "Write to Primigenias 33" : "Escribir a Primigenias 33"}
+            </a>
+          </div>
+        </article>
+
+        <!-- Grid: Horario de atención + Información institucional -->
+        <div class="info-two-col">
+          <article class="glass-panel info-card">
+            <h3>
+              {lang === 'en' ? "Office hours · Peru Time" : "Horario de atención · Hora de Perú"}
+            </h3>
+            <ul class="hours-list">
+              <li>
+                {lang === 'en'
+                  ? "Monday to Friday from 10:00 to 13:00 and from 14:00 to 20:00."
+                  : "Lunes a viernes de 10:00 a 13:00 y de 14:00 a 20:00."}
+              </li>
+              <li>
+                {lang === 'en'
+                  ? "Saturdays from 9:00 to 13:00. Sundays closed."
+                  : "Sábados de 9:00 a 13:00. Domingos cerrado."}
+              </li>
+            </ul>
+            <p class="hours-note">
+              {lang === 'en'
+                ? "You can write to us outside office hours. We will reply during the next service period."
+                : "Puedes escribirnos fuera de horario. Te responderemos en el siguiente período de atención."}
+            </p>
+          </article>
+
+          <article class="glass-panel info-card">
+            <h3>
+              {lang === 'en' ? "Institutional information" : "Información institucional"}
+            </h3>
+            <div class="inst-list">
+              <div class="inst-item">
+                <strong>{lang === 'en' ? "Location" : "Ubicación"}</strong>
+                <span>{lang === 'en' ? "Arequipa, Peru" : "Arequipa, Perú"}</span>
+              </div>
+              <div class="inst-item">
+                <strong>{lang === 'en' ? "Institutional email" : "Correo institucional"}</strong>
+                <a href="mailto:primigenias33escuela@gmail.com">primigenias33escuela@gmail.com</a>
+              </div>
+              <div class="inst-item">
+                <strong>{lang === 'en' ? "Instagram and Facebook" : "Instagram y Facebook"}</strong>
+                <div class="social-links">
+                  <a href="https://www.instagram.com/primigenias33escuela/" target="_blank" rel="noopener noreferrer">Instagram @primigenias33escuela</a>
+                  <a href="https://www.facebook.com/primigenias33escuela/" target="_blank" rel="noopener noreferrer">Facebook @primigenias33escuela</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Ayuda con el campus -->
+        <article class="glass-panel campus-help-card">
+          <div class="campus-text">
+            <h3>{lang === 'en' ? "Need help with the campus?" : "¿Necesitas ayuda con el campus?"}</h3>
+            <p>
+              {lang === 'en'
+                ? "If you forgot your password, use the recovery option on the login screen. If you still cannot log in, write to us without sending your password."
+                : "Si olvidaste tu contraseña, utiliza la opción de recuperación en la pantalla de ingreso. Si sigues sin poder entrar, escríbenos sin enviar tu contraseña."}
+            </p>
+          </div>
+          <div class="campus-action">
+            <a href={waCampusUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              {lang === 'en' ? "Request campus help" : "Solicitar ayuda con el campus"}
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .hero-bg-contact {
+    padding-top: 0.1rem;
+  }
+
+  .page-header {
+    padding: 5rem 1rem 3.5rem;
+    text-align: center;
+  }
+
+  .page-header h1 {
+    font-size: 2.9rem;
+    margin: 1rem 0;
+    color: #ffffff;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 740px;
+    margin: 0 auto;
+    line-height: 1.65;
+  }
+
+  .contacto-main {
+    padding-bottom: 4rem;
+  }
+
+  .contact-stack {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .whatsapp-priority-card {
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    border-left: 4px solid #25d366;
+  }
+
+  .wa-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: 620px;
+  }
+
+  .wa-number-label {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #25d366;
+  }
+
+  .wa-content h2 {
+    font-size: 1.65rem;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .wa-content p {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .wa-action {
+    flex-shrink: 0;
+  }
+
+  .info-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .info-card {
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-top: 3px solid var(--accent-gold, #f59e0b);
+  }
+
+  .info-card h3 {
+    font-size: 1.35rem;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .hours-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    color: var(--text-main);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .hours-note {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .inst-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .inst-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .inst-item strong {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-gold, #f59e0b);
+  }
+
+  .inst-item span,
+  .inst-item a {
+    color: #ffffff;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  .inst-item a:hover {
+    color: var(--accent-gold, #f59e0b);
+  }
+
+  .social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .campus-help-card {
+    padding: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    border-left: 4px solid var(--accent-orange, #ff6b35);
+  }
+
+  .campus-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    max-width: 640px;
+  }
+
+  .campus-text h3 {
+    font-size: 1.4rem;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .campus-text p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .campus-action {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 860px) {
+    .whatsapp-priority-card,
+    .campus-help-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .info-two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-header h1 {
+      font-size: 2.15rem;
+    }
+  }
+</style>

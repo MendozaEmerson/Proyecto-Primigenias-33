@@ -1,0 +1,649 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getLangFromUrl } from '../i18n/utils';
+import { getEventosAnuales } from '../services/strapi';
+
+const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
+const currentLang = lang === 'en' ? 'en' : 'es';
+const eventosPorAnioList = await getEventosAnuales(currentLang);
+
+const years = [...new Set(eventosPorAnioList.map((b) => b.anio))];
+const countries = [...new Set(eventosPorAnioList.map((b) => b.pais).filter(Boolean))];
+const places = [...new Set(eventosPorAnioList.map((b) => b.lugar).filter(Boolean))];
+
+const waNextTripUrl = "https://wa.me/51967747483?text=Hola%2C%20MINTAKA.%20Quisiera%20conocer%20el%20pr%C3%B3ximo%20destino%2C%20el%20precio%20y%20qu%C3%A9%20incluye%20la%20experiencia.";
+const waCustomTripUrl = "https://wa.me/51967747483?text=Hola%2C%20MINTAKA%20PERSONALIZADO.%20Me%20interesa%20organizar%20un%20viaje%20de%20autoconocimiento.%20%C2%BFC%C3%B3mo%20se%20coordina%3F";
+---
+
+<Layout
+  title={lang === 'en' ? "Mintaka TerraLab · Self-Discovery Trips | Primigenias 33" : "Mintaka TerraLab | Viajes de autoconocimiento | Primigenias 33"}
+  description={lang === 'en'
+    ? "In-person field expeditions in nature across Peru and abroad. Requirement: having attended a Primigenias 33 workshop or private consultation."
+    : "Salidas presenciales de autoconocimiento en la naturaleza en Perú y el extranjero. Requisito: haber participado en un taller o consulta privada."}
+>
+  <Header />
+
+  <main class="mintaka-main">
+    <!-- Hero + Requisito de participación ANTES del primer botón -->
+    <section class="page-header hero-bg-overlay">
+      <div class="container hero-container scroll-reveal">
+        <span class="badge badge-gold">Mintaka TerraLab</span>
+        <h1 class="page-title text-gradient-flame">
+          {lang === 'en'
+            ? "Mintaka TerraLab - Self-discovery trips"
+            : "Mintaka TerraLab - Viajes de autoconocimiento"}
+        </h1>
+        <p class="lead">
+          {lang === 'en'
+            ? "The world can also be your classroom. Share a learning experience in nature in Peru or abroad."
+            : "El mundo también puede ser tu aula. Comparte una experiencia de aprendizaje en plena naturaleza en Perú o en el extranjero."}
+        </p>
+
+        <!-- Requisito de participación antes del primer botón -->
+        <div class="glass-panel requirement-box">
+          <h2>{lang === 'en' ? "Who can participate?" : "¿Quién puede participar?"}</h2>
+          <p>
+            {lang === 'en'
+              ? "You do not need to have studied numerology. To participate, you must have attended at least one Primigenias 33 workshop or had a private consultation with Omar."
+              : "No necesitas haber estudiado numerología. Para participar debes haber asistido al menos a un taller de Primigenias 33 o haber tenido una consulta privada con Omar."}
+          </p>
+        </div>
+
+        <!-- Bloque propio: Próximas salidas / ¿Cómo organizamos las salidas? -->
+        <div class="glass-panel upcoming-box">
+          <span class="badge badge-info">
+            {lang === 'en' ? "Upcoming Routes & Organization" : "Próximas Rutas y Organización"}
+          </span>
+          <h2>{lang === 'en' ? "How do we organize the trips?" : "¿Cómo organizamos las salidas?"}</h2>
+          <p>
+            {lang === 'en'
+              ? "We plan six field trips per year, approximately one every two months, depending on the groups formed. You can also request a personalized experience."
+              : "Planeamos seis salidas de campo al año, aproximadamente una cada dos meses, según los grupos que se formen. También puedes solicitar una experiencia personalizada."}
+          </p>
+          <p>
+            {lang === 'en'
+              ? "Meetings are fully in person. They last a full day or up to two days, depending on the destination. Each participant arranges their own transportation to the meeting point."
+              : "Los encuentros son totalmente presenciales. Duran un día completo o hasta dos días, según el destino. Cada participante llega por sus propios medios al punto de encuentro."}
+          </p>
+          <p class="price-note">
+            {lang === 'en'
+              ? "The price depends on the location. Write to us to learn about the route, date, meeting point, and included services."
+              : "El precio depende del lugar. Escríbenos para conocer la ruta, la fecha, el punto de encuentro y los servicios incluidos."}
+          </p>
+
+          <div class="hero-actions">
+            <a href={waNextTripUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              {lang === 'en' ? "Check next departure" : "Consultar próxima salida"}
+            </a>
+            <a href={waCustomTripUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+              {lang === 'en' ? "Request a personalized trip" : "Solicitar un viaje personalizado"}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Archivo Fotográfico Completo: Galería de experiencias -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title text-center">
+          <span class="badge badge-gold">
+            {lang === 'en' ? "Historical Photographic Archive · Founder Explorations" : "Archivo Fotográfico · Exploraciones del Fundador"}
+          </span>
+          <h2>{lang === 'en' ? "Experience gallery" : "Galería de experiencias"}</h2>
+          <p>
+            {lang === 'en'
+              ? "Explore the landscapes and places that are part of our story. (Historical records of past explorations, not open calls.)"
+              : "Recorre los paisajes y lugares que forman parte de nuestra historia. (Registros históricos de exploraciones pasadas, no convocatorias abiertas.)"}
+          </p>
+        </div>
+
+        <!-- Filtros por Año, País y Lugar -->
+        <div class="filters-wrapper glass-panel">
+          <div class="filter-group">
+            <label for="filterYear">{lang === 'en' ? "Year" : "Año"}</label>
+            <select id="filterYear" class="filter-select">
+              <option value="all">{lang === 'en' ? "All years" : "Todos los años"}</option>
+              {years.map((y) => <option value={y}>{y}</option>)}
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterCountry">{lang === 'en' ? "Country" : "País"}</label>
+            <select id="filterCountry" class="filter-select">
+              <option value="all">{lang === 'en' ? "All countries" : "Todos los países"}</option>
+              {countries.map((c) => <option value={c}>{c}</option>)}
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterPlace">{lang === 'en' ? "Place" : "Lugar"}</label>
+            <select id="filterPlace" class="filter-select">
+              <option value="all">{lang === 'en' ? "All places" : "Todos los lugares"}</option>
+              {places.map((p) => <option value={p}>{p}</option>)}
+            </select>
+          </div>
+
+          <button type="button" id="resetFilters" class="btn btn-secondary btn-sm">
+            {lang === 'en' ? "Clear filters" : "Ver todo"}
+          </button>
+        </div>
+
+        <!-- Timeline de Bloques por Año -->
+        <div class="year-timeline">
+          {eventosPorAnioList.map((bloque) => (
+            <div
+              class="year-section scroll-reveal"
+              data-year={bloque.anio}
+              data-country={bloque.pais || ""}
+              data-place={bloque.lugar || ""}
+            >
+              <div class="year-header">
+                <div class="year-badge">{bloque.anio}</div>
+                <div class="year-info">
+                  <span class="archive-type-tag">
+                    {bloque.tipo || (lang === 'en' ? "Founder Exploration" : "Exploración del fundador")}
+                  </span>
+                  <h3 class="year-title">{bloque.titulo}</h3>
+                  <span class="year-location">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    {bloque.ubicacion}
+                  </span>
+                  <p class="year-desc">{bloque.descripcion}</p>
+                </div>
+              </div>
+
+              <div class="gallery-grid">
+                {bloque.fotos.map((foto, index) => (
+                  <div class={`gallery-card ${index === 0 ? 'card-featured' : ''} glass-panel lightbox-trigger`} data-src={foto.src} data-title={`${foto.titulo} (${bloque.anio})`}>
+                    <img src={foto.src} alt={foto.titulo} class="gallery-img" loading="lazy" />
+                    <div class="card-overlay">
+                      <span class="photo-badge">{foto.tag}</span>
+                      <h4 class="photo-title">{foto.titulo}</h4>
+                      <span class="zoom-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        {lang === 'en' ? "View Full Size" : "Ver Ampliado"}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p id="noResultsMsg" class="no-results-msg" style="display: none;">
+          {lang === 'en'
+            ? "No archive records match the selected filters."
+            : "No hay registros del archivo que coincidan con los filtros seleccionados."}
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+      <img id="lightboxImg" src="" alt={lang === 'en' ? "Expanded view" : "Vista Ampliada"} />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <Footer />
+</Layout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const filterYear = document.getElementById('filterYear') as HTMLSelectElement | null;
+    const filterCountry = document.getElementById('filterCountry') as HTMLSelectElement | null;
+    const filterPlace = document.getElementById('filterPlace') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('resetFilters');
+    const noResultsMsg = document.getElementById('noResultsMsg');
+    const yearSections = document.querySelectorAll<HTMLElement>('.year-section');
+
+    function applyFilters() {
+      const y = filterYear?.value || 'all';
+      const c = filterCountry?.value || 'all';
+      const p = filterPlace?.value || 'all';
+      let visibleCount = 0;
+
+      yearSections.forEach((sec) => {
+        const matchYear = y === 'all' || sec.dataset.year === y;
+        const matchCountry = c === 'all' || sec.dataset.country === c;
+        const matchPlace = p === 'all' || sec.dataset.place === p;
+
+        if (matchYear && matchCountry && matchPlace) {
+          sec.style.display = 'block';
+          visibleCount++;
+        } else {
+          sec.style.display = 'none';
+        }
+      });
+
+      if (noResultsMsg) {
+        noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+    }
+
+    filterYear?.addEventListener('change', applyFilters);
+    filterCountry?.addEventListener('change', applyFilters);
+    filterPlace?.addEventListener('change', applyFilters);
+
+    resetBtn?.addEventListener('click', () => {
+      if (filterYear) filterYear.value = 'all';
+      if (filterCountry) filterCountry.value = 'all';
+      if (filterPlace) filterPlace.value = 'all';
+      applyFilters();
+    });
+
+    const modal = document.getElementById('lightboxModal');
+    const modalImg = document.getElementById('lightboxImg') as HTMLImageElement | null;
+    const modalCaption = document.getElementById('lightboxCaption');
+    const modalClose = document.getElementById('lightboxClose');
+    const triggers = document.querySelectorAll('.lightbox-trigger');
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const src = trigger.getAttribute('data-src');
+        const title = trigger.getAttribute('data-title');
+
+        if (modal && modalImg && modalCaption && src) {
+          modalImg.src = src;
+          modalCaption.textContent = title || '';
+          modal.classList.add('open');
+        }
+      });
+    });
+
+    if (modalClose && modal) {
+      modalClose.addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+    }
+  });
+</script>
+
+<style>
+  .mintaka-main {
+    padding-bottom: 4rem;
+  }
+
+  .page-header {
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .hero-container {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .page-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 720px;
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .requirement-box {
+    width: 100%;
+    text-align: left;
+    padding: 1.75rem 2rem;
+    border-left: 4px solid var(--accent-gold, #f59e0b);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .requirement-box h2 {
+    font-size: 1.35rem;
+    color: var(--accent-gold, #f59e0b);
+    margin: 0;
+  }
+
+  .requirement-box p {
+    color: #ffffff;
+    font-size: 1.03rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .upcoming-box {
+    width: 100%;
+    text-align: left;
+    padding: 2.25rem;
+    border-top: 3px solid var(--accent-orange, #ff6b35);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .upcoming-box h2 {
+    font-size: 1.7rem;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .upcoming-box p {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.68;
+    margin: 0;
+  }
+
+  .price-note {
+    color: var(--accent-yellow, #fbbf24) !important;
+    font-weight: 600;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.6rem;
+    width: 100%;
+  }
+
+  .filters-wrapper {
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 185px;
+    flex: 1;
+  }
+
+  .filter-group label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-gold, #f59e0b);
+  }
+
+  .filter-select {
+    background: rgba(10, 12, 20, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-sm);
+    color: #ffffff;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.92rem;
+    font-family: var(--font-body);
+  }
+
+  .filter-select:focus {
+    outline: none;
+    border-color: var(--accent-gold, #f59e0b);
+  }
+
+  .year-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .year-section {
+    background: rgba(18, 18, 24, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    backdrop-filter: blur(12px);
+  }
+
+  .year-header {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .year-badge {
+    background: var(--gradient-flame);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 2.15rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .year-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .archive-type-tag {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-yellow, #fbbf24);
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+  }
+
+  .year-title {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .year-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--accent-gold);
+    font-weight: 700;
+  }
+
+  .year-desc {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.55;
+    margin-top: 0.25rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .gallery-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: 220px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.35s ease;
+  }
+
+  .gallery-card.card-featured {
+    grid-column: span 2;
+  }
+
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-card:hover .gallery-img {
+    transform: scale(1.08);
+  }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.85) 100%);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+
+  .photo-badge {
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    background: rgba(245, 158, 11, 0.25);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+  }
+
+  .photo-title {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .zoom-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 600;
+  }
+
+  .no-results-msg {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-top: 2rem;
+  }
+
+  .lightbox-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 2rem;
+  }
+
+  .lightbox-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lightbox-content img {
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--accent-orange);
+    object-fit: contain;
+  }
+
+  .lightbox-caption {
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -2.5rem;
+    right: 0;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2.5rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  @media (max-width: 900px) {
+    .year-header {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-card.card-featured {
+      grid-column: span 1;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

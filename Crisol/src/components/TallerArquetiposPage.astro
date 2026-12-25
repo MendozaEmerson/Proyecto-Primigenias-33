@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import WhatsAppButton from './WhatsAppButton.astro';
 import { getLangFromUrl } from '../i18n/utils';
 
 const lang = Astro.currentLocale || getLangFromUrl(Astro.url);
@@ -13,10 +12,10 @@ const waUrl = "https://wa.me/51967747483?text=Hola%2C%20ARQUETIPOS.%20Me%20inter
 ---
 
 <Layout
-  title={lang === 'en' ? "Archetypes and Frequencies | Primigenias 33" : "Arquetipos y Frecuencias | Primigenias 33"}
+  title={lang === 'en' ? "Archetypes and Frequencies | Online Workshop | Primigenias 33" : "Arquetipos y Frecuencias | Taller online de Primigenias 33"}
   description={lang === 'en'
-    ? "Explore archetypes and numerical frequencies as tools for personal reflection. Open to therapists and the general public."
-    : "Explora los arquetipos y las frecuencias numéricas como herramientas de reflexión personal. Abierto a terapeutas y al público en general."}
+    ? "Explore archetypes and numerical frequencies in two live Google Meet sessions with personalized PDF report. S/ 150. Open to therapists and the general public."
+    : "Explora arquetipos y frecuencias numéricas en dos encuentros en vivo por Google Meet con informe personalizado en PDF. S/ 150. Abierto a terapeutas y público general."}
 >
   <Header />
 
@@ -115,7 +114,6 @@ const waUrl = "https://wa.me/51967747483?text=Hola%2C%20ARQUETIPOS.%20Me%20inter
   </main>
 
   <Footer />
-  <WhatsAppButton />
 </Layout>
 
 <style>

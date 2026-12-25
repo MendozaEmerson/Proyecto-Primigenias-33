@@ -43,4 +43,11 @@ RUN curl -L https://download.moodle.org/download.php/direct/stable404/moodle-lat
 # Set up moodledata folder with proper permissions
 RUN mkdir -p /var/www/moodledata && chown -R www-data:www-data /var/www/moodledata && chmod -R 777 /var/www/moodledata
 
+# Copy Primigenias 33 Amanecer Andino login theme assets and apply inside theme_boost
+COPY assets /opt/crisol-theme/assets
+COPY login.mustache /opt/crisol-theme/login.mustache
+COPY crisol_moodle.css /opt/crisol-theme/crisol_moodle.css
+COPY apply_login_theme.sh /opt/crisol-theme/apply_login_theme.sh
+RUN sed -i 's/\r$//' /opt/crisol-theme/apply_login_theme.sh && chmod +x /opt/crisol-theme/apply_login_theme.sh && /opt/crisol-theme/apply_login_theme.sh
+
 WORKDIR /var/www/html

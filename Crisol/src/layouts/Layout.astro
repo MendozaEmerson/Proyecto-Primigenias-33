@@ -6,16 +6,18 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  showFloatingWhatsApp?: boolean;
 }
 
 const currentLang = Astro.url.pathname.startsWith('/en') ? 'en' : 'es';
 const { 
   title = currentLang === 'en'
-    ? "Primigenias 33 Institute | Ontic Sciences & Virtual Campus"
-    : "Instituto Primigenias 33 | Ciencias Ónticas & Campus Virtual",
+    ? "Primigenias 33 | School and Clinic of Ontic Numerology"
+    : "Primigenias 33 | Escuela y Consultorio de Numerología Óntica",
   description = currentLang === 'en'
-    ? "Institutional information portal, Ontic Numerology and Transpersonal Coaching programs, and Moodle Virtual Campus access at Primigenias 33 Institute."
-    : "Portal de información institucional, diplomados en Coaching Transpersonal, Numerología Óntica y acceso a Moodle del Instituto Primigenias 33."
+    ? "Workshops, 1:1 private consultations, consecutive level Ontic Numerology School, and Mintaka TerraLab self-discovery trips."
+    : "Talleres, consultorio privado 1:1, Escuela de Numerología Óntica por niveles y viajes de autoconocimiento Mintaka TerraLab.",
+  showFloatingWhatsApp = true
 } = Astro.props;
 ---
 
@@ -45,6 +47,6 @@ const {
     <slot />
 
     <!-- Botón Flotante Fijo de WhatsApp -->
-    <WhatsAppButton />
+    {showFloatingWhatsApp && <WhatsAppButton />}
   </body>
 </html>
