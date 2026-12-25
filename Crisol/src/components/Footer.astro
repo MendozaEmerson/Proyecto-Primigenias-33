@@ -23,16 +23,16 @@ const primaryLinks = isEn
 
 const institutionalLinks = isEn
   ? [
-      { label: "Contact", href: getUrl("/contacto/") },
-      { label: "About", href: getUrl("/nosotros/") },
-      { label: "Virtual Campus", href: getUrl("/campus/") },
-      { label: "Privacy", href: getUrl("/privacidad/") },
+      { label: "Contact", href: getUrl("/contacto/"), external: false },
+      { label: "About", href: getUrl("/nosotros/"), external: false },
+      { label: "Virtual Campus", href: getUrl("/campus/"), external: true },
+      { label: "Privacy", href: getUrl("/privacidad/"), external: false },
     ]
   : [
-      { label: "Contacto", href: getUrl("/contacto/") },
-      { label: "Nosotros", href: getUrl("/nosotros/") },
-      { label: "Aula virtual", href: getUrl("/campus/") },
-      { label: "Privacidad", href: getUrl("/privacidad/") },
+      { label: "Contacto", href: getUrl("/contacto/"), external: false },
+      { label: "Nosotros", href: getUrl("/nosotros/"), external: false },
+      { label: "Aula virtual", href: getUrl("/campus/"), external: true },
+      { label: "Privacidad", href: getUrl("/privacidad/"), external: false },
     ];
 ---
 
@@ -71,7 +71,15 @@ const institutionalLinks = isEn
       <nav aria-label={isEn ? "Institutional links" : "Enlaces institucionales"}>
         <ul class="footer-nav-list">
           {institutionalLinks.map((item) => (
-            <li><a href={item.href}>{item.label}</a></li>
+            <li>
+              <a
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
           ))}
         </ul>
       </nav>
@@ -132,8 +140,8 @@ const institutionalLinks = isEn
 
 <style>
   .footer-section {
-    background: #10112e;
-    border-top: 1px solid rgba(255, 189, 89, 0.25);
+    background: #090a1c;
+    border-top: 1px solid rgba(255, 189, 89, 0.24);
     padding: 3.75rem 0 0;
     color: #fff8e8;
   }
@@ -262,8 +270,8 @@ const institutionalLinks = isEn
   }
 
   .footer-bottom {
-    background: #080d21;
-    border-top: 1px solid rgba(255, 189, 89, 0.2);
+    background: #040714;
+    border-top: 1px solid rgba(255, 189, 89, 0.18);
     padding: 1.25rem 0;
     text-align: center;
   }

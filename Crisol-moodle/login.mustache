@@ -1,17 +1,9 @@
 {{> theme_boost/head }}
 
-<body {{{ bodyattributes }}} class="crisol-login-page">
+<body {{{ bodyattributes }}} id="page-login-index" class="crisol-login-page">
 {{> core/local/toast/wrapper}}
 
 <div id="page-wrapper" class="crisol-login-bg">
-    <div class="crisol-login-topbar">
-        <div class="crisol-lang-right">
-            {{#languagemenu}}
-                {{>core/action_menu}}
-            {{/languagemenu}}
-        </div>
-    </div>
-
     <main class="crisol-login-content-container">
         <div class="crisol-login-grid">
             <!-- Firma institucional (izquierda en PC, arriba sobre el cielo en celular) -->
@@ -37,56 +29,449 @@
     </main>
 </div>
 
+<style id="crisol-amanecer-styles">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap');
+
+html,
+body#page-login-index,
+body.crisol-login-page {
+  background-color: #050819 !important;
+  background-image: url('/pix/fondo-moodle-pc.jpg?v=20261225') !important;
+  background-size: cover !important;
+  background-position: left bottom !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  color: #fff8e8 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  overflow-x: hidden !important;
+}
+
+html body#page-login-index #page-wrapper,
+html body#page-login-index .crisol-login-bg {
+  min-height: 100vh !important;
+  width: 100% !important;
+  background-color: transparent !important;
+  background-image: url('/pix/fondo-moodle-pc.jpg?v=20261225') !important;
+  background-size: cover !important;
+  background-position: left bottom !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+
+#page-login-index #page,
+#page-login-index #page-content,
+#page-login-index #region-main-box,
+#page-login-index #region-main,
+#page-login-index .login-wrapper,
+#page-login-index .login-container,
+#page-login-index .loginform {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Ocultar elementos nativos no requeridos en la pantalla de acceso */
+#page-login-index .navbar,
+#page-login-index #page-footer,
+#page-login-index nav.fixed-top,
+#page-login-index #loginlogo,
+#page-login-index .login-logo,
+#page-login-index .login-heading,
+#page-login-index .login-divider,
+#page-login-index .login-instructions,
+#page-login-index .login-signup,
+#page-login-index #guestlogin,
+#page-login-index .login-languagemenu,
+#page-login-index .loginform > .d-flex,
+#page-login-index button[data-modal="alert"],
+#page-login-index .login-identityproviders,
+#page-login-index .toggle-sensitive-wrapper .toggle-sensitive-btn,
+#page-login-index .login-form-password .btn.icon-no-margin {
+  display: none !important;
+}
+
+.crisol-login-content-container {
+  width: 100% !important;
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  padding: 2.5rem 2.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+.crisol-login-grid {
+  display: grid !important;
+  grid-template-columns: 1.15fr minmax(360px, 430px) !important;
+  gap: 3.5rem !important;
+  width: 100% !important;
+  align-items: center !important;
+}
+
+/* Bloque institucional izquierdo */
+.crisol-login-hero-text {
+  text-align: center !important;
+  padding-bottom: 5rem !important;
+}
+
+#page-login-index h1.crisol-brand-title {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #fff8e8 !important;
+  color: #fff8e8 !important;
+  font-family: 'Montserrat', system-ui, sans-serif !important;
+  font-size: clamp(2.1rem, 3.6vw, 3.05rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.14em !important;
+  margin: 0 0 0.55rem 0 !important;
+  line-height: 1.15 !important;
+  text-shadow: 0 4px 18px rgba(4, 7, 20, 0.75) !important;
+}
+
+#page-login-index p.crisol-brand-subtitle {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: clamp(1rem, 1.3vw, 1.2rem) !important;
+  font-weight: 500 !important;
+  color: #fff8e8 !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+  text-shadow: 0 2px 10px rgba(4, 7, 20, 0.75) !important;
+}
+
+.crisol-brand-divider {
+  width: 72px !important;
+  height: 4px !important;
+  background: #ffbd59 !important;
+  border-radius: 9999px !important;
+  margin: 1.2rem auto !important;
+}
+
+#page-login-index p.crisol-brand-motto {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-style: italic !important;
+  font-size: clamp(1.1rem, 1.45vw, 1.35rem) !important;
+  color: #ffbd59 !important;
+  margin: 0 !important;
+  line-height: 1.45 !important;
+  text-shadow: 0 2px 12px rgba(4, 7, 20, 0.8) !important;
+}
+
+/* Panel derecho de acceso */
+.crisol-login-card {
+  background: rgba(12, 13, 36, 0.94) !important;
+  border: 1.5px solid rgba(255, 189, 89, 0.55) !important;
+  border-radius: 20px !important;
+  padding: 2.35rem 2.2rem 2rem !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  box-shadow: 0 24px 60px rgba(4, 6, 18, 0.88) !important;
+  box-sizing: border-box !important;
+}
+
+#page-login-index h2.crisol-panel-heading {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #fff8e8 !important;
+  font-family: 'Montserrat', system-ui, sans-serif !important;
+  font-size: 2.05rem !important;
+  font-weight: 800 !important;
+  color: #fff8e8 !important;
+  text-align: center !important;
+  margin: 0 0 0.45rem 0 !important;
+  line-height: 1.15 !important;
+}
+
+#page-login-index p.crisol-panel-sub {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 0.98rem !important;
+  color: #fff8e8 !important;
+  text-align: center !important;
+  margin: 0 0 1.65rem 0 !important;
+  line-height: 1.45 !important;
+}
+
+#page-login-index .login-form-username,
+#page-login-index .login-form-password {
+  position: relative !important;
+  margin-bottom: 1.1rem !important;
+}
+
+#page-login-index label[for="username"],
+#page-login-index label[for="password"] {
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  clip: auto !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  color: #fff8e8 !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 0.4rem !important;
+  text-align: left !important;
+}
+
+#page-login-index .toggle-sensitive-wrapper,
+#page-login-index .login-form-password .input-group {
+  display: block !important;
+  width: 100% !important;
+  position: relative !important;
+}
+
+#page-login-index .crisol-field-icon {
+  position: absolute !important;
+  left: 0.95rem !important;
+  bottom: 0 !important;
+  height: 48px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  color: #10112e !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+}
+
+#page-login-index .crisol-toggle-pass {
+  position: absolute !important;
+  right: 0.65rem !important;
+  bottom: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  color: #10112e !important;
+  cursor: pointer !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 5 !important;
+}
+
+#page-login-index input#username,
+#page-login-index input#password {
+  background: #fff8e8 !important;
+  background-color: #fff8e8 !important;
+  color: #080d21 !important;
+  border: 1px solid rgba(255, 248, 232, 0.92) !important;
+  border-radius: 12px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0.7rem 1rem 0.7rem 2.85rem !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+}
+
+#page-login-index input#password {
+  padding-right: 2.85rem !important;
+}
+
+#page-login-index input#username:focus,
+#page-login-index input#password:focus {
+  outline: 2px solid #ffbd59 !important;
+  border-color: #ffbd59 !important;
+}
+
+/* Botón Ingresar al campus (#FFBD59 fondo, #080D21 texto, >= 48px) */
+#page-login-index #loginbtn {
+  background: #ffbd59 !important;
+  background-color: #ffbd59 !important;
+  background-image: none !important;
+  border: none !important;
+  color: #080d21 !important;
+  font-family: 'Montserrat', system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 1.05rem !important;
+  min-height: 50px !important;
+  padding: 0.85rem 1.5rem !important;
+  border-radius: 12px !important;
+  width: 100% !important;
+  margin-top: 0.5rem !important;
+  box-shadow: 0 6px 20px rgba(255, 189, 89, 0.32) !important;
+  cursor: pointer !important;
+  transition: transform 0.2s ease, background-color 0.2s ease !important;
+}
+
+#page-login-index #loginbtn:hover {
+  background: #ffca73 !important;
+  color: #080d21 !important;
+  transform: translateY(-2px) !important;
+}
+
+#page-login-index .login-form-forgotpassword,
+#page-login-index .forgetpass {
+  text-align: center !important;
+  margin-top: 1.15rem !important;
+}
+
+#page-login-index .login-form-forgotpassword a,
+#page-login-index .forgetpass a {
+  color: #ffbd59 !important;
+  font-size: 0.94rem !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+}
+
+#page-login-index .crisol-back-home {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  margin-top: 1.1rem !important;
+  color: #fff8e8 !important;
+  font-size: 0.94rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+#page-login-index .crisol-back-home:hover {
+  color: #ffbd59 !important;
+  text-decoration: underline !important;
+}
+
+/* Móvil: una sola columna sobre cielo nocturno y montañas abajo */
+@media (max-width: 900px) {
+  html,
+  body#page-login-index,
+  body.crisol-login-page,
+  html body#page-login-index #page-wrapper,
+  html body#page-login-index .crisol-login-bg {
+    background-color: #050819 !important;
+    background-image: url('/pix/fondo-moodle-smartphone.jpg?v=20261225') !important;
+    background-size: cover !important;
+    background-position: center bottom !important;
+    background-attachment: scroll !important;
+    justify-content: flex-start !important;
+  }
+
+  .crisol-login-content-container {
+    padding: 2rem 1.25rem 11rem !important;
+    align-items: flex-start !important;
+  }
+
+  .crisol-login-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+
+  .crisol-login-hero-text {
+    padding-bottom: 0.25rem !important;
+  }
+
+  #page-login-index h1.crisol-brand-title {
+    font-size: 1.85rem !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  #page-login-index p.crisol-brand-subtitle {
+    font-size: 0.95rem !important;
+  }
+
+  .crisol-brand-divider {
+    display: none !important;
+  }
+
+  #page-login-index p.crisol-brand-motto {
+    margin-top: 0.65rem !important;
+    font-size: 1.08rem !important;
+  }
+
+  .crisol-login-card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+
+  #page-login-index h2.crisol-panel-heading {
+    font-size: 2rem !important;
+  }
+}
+</style>
+
 <script>
 (function() {
   function enhanceLoginControls() {
+    var userGroup = document.querySelector('#page-login-index .login-form-username');
+    var passGroup = document.querySelector('#page-login-index .login-form-password');
     var userInput = document.getElementById('username');
     var passInput = document.getElementById('password');
     var loginBtn = document.getElementById('loginbtn');
-    var forgotLink = document.querySelector('.login-form-forgotpassword a, .forgetpass a');
+    var forgotLink = document.querySelector('#page-login-index .login-form-forgotpassword a, #page-login-index .forgetpass a');
 
     var userLabel = document.querySelector('label[for="username"]');
-    if (userLabel) userLabel.textContent = 'Nombre de usuario';
+    if (userLabel) {
+      userLabel.classList.remove('sr-only');
+      userLabel.textContent = 'Nombre de usuario';
+    }
 
     var passLabel = document.querySelector('label[for="password"]');
-    if (passLabel) passLabel.textContent = 'Contraseña';
+    if (passLabel) {
+      passLabel.classList.remove('sr-only');
+      passLabel.textContent = 'Contraseña';
+    }
 
-    if (loginBtn && !loginBtn.dataset.crisolText) {
+    if (loginBtn) {
       loginBtn.textContent = 'Ingresar al campus';
-      loginBtn.dataset.crisolText = '1';
     }
 
-    if (forgotLink && !forgotLink.dataset.crisolText) {
+    if (forgotLink) {
       forgotLink.textContent = '¿Olvidaste tu contraseña?';
-      forgotLink.dataset.crisolText = '1';
     }
 
-    if (userInput && !userInput.parentElement.classList.contains('crisol-input-wrap')) {
+    if (userInput) {
       userInput.removeAttribute('placeholder');
-      var uWrap = document.createElement('div');
-      uWrap.className = 'crisol-input-wrap';
-      uWrap.innerHTML = '<span class="crisol-input-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>';
-      userInput.parentNode.insertBefore(uWrap, userInput);
-      uWrap.appendChild(userInput);
     }
 
-    if (passInput && !passInput.parentElement.classList.contains('crisol-input-wrap')) {
+    if (passInput) {
       passInput.removeAttribute('placeholder');
-      var pWrap = document.createElement('div');
-      pWrap.className = 'crisol-input-wrap';
-      pWrap.innerHTML = '<span class="crisol-input-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>';
-      passInput.parentNode.insertBefore(pWrap, passInput);
-      pWrap.appendChild(passInput);
+    }
 
-      var toggleBtn = document.createElement('button');
-      toggleBtn.type = 'button';
-      toggleBtn.className = 'crisol-toggle-pass';
-      toggleBtn.setAttribute('aria-label', 'Mostrar u ocultar contraseña');
-      toggleBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
-      toggleBtn.addEventListener('click', function() {
-        passInput.type = passInput.type === 'password' ? 'text' : 'password';
-      });
-      pWrap.appendChild(toggleBtn);
+    if (userGroup && !userGroup.querySelector('.crisol-field-icon')) {
+      var uIcon = document.createElement('span');
+      uIcon.className = 'crisol-field-icon';
+      uIcon.setAttribute('aria-hidden', 'true');
+      uIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+      userGroup.appendChild(uIcon);
+    }
+
+    if (passGroup && !passGroup.querySelector('.crisol-field-icon')) {
+      var pIcon = document.createElement('span');
+      pIcon.className = 'crisol-field-icon';
+      pIcon.setAttribute('aria-hidden', 'true');
+      pIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+      passGroup.appendChild(pIcon);
+
+      if (passInput) {
+        var toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'crisol-toggle-pass';
+        toggleBtn.setAttribute('aria-label', 'Mostrar u ocultar contraseña');
+        toggleBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+        toggleBtn.addEventListener('click', function() {
+          passInput.type = passInput.type === 'password' ? 'text' : 'password';
+        });
+        passGroup.appendChild(toggleBtn);
+      }
     }
 
     var backLink = document.getElementById('crisol-back-home-link');
