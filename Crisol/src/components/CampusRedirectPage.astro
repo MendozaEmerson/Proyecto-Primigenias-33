@@ -12,23 +12,46 @@ const configuredCampusUrl = import.meta.env.PUBLIC_CAMPUS_URL || "";
 
 <Layout
   title={lang === 'en' ? "Virtual Campus | Primigenias 33" : "Aula Virtual | Primigenias 33"}
-  description={lang === 'en' ? "Access to the Moodle Virtual Campus login of Primigenias 33." : "Acceso al inicio de sesión real del campus Moodle de Primigenias 33."}
+  description={lang === 'en'
+    ? "Access the Moodle Virtual Campus of Primigenias 33 to review your classes and downloadable PDF materials."
+    : "Accede al Campus Virtual Moodle de Primigenias 33 para revisar tus clases y materiales descargables en PDF."}
 >
   <Header />
 
-  <main class="campus-main">
+  <main class="campus-main hero-bg-overlay">
     <section class="section">
       <div class="container">
-        <div class="glass-panel campus-card" data-campus-url={configuredCampusUrl}>
-          <span class="badge badge-gold">Moodle</span>
-          <h1>{lang === 'en' ? "Redirecting to Virtual Campus..." : "Ingresando al Aula Virtual..."}</h1>
+        <div class="glass-panel campus-card breathing-glow" data-campus-url={configuredCampusUrl}>
+          <div class="campus-preview-box">
+            <img
+              src="/images/campus-amanecer-preview.jpg"
+              alt={lang === 'en' ? "Primigenias 33 Virtual Campus Preview" : "Vista previa del Campus Virtual Primigenias 33"}
+              class="campus-preview-img"
+            />
+          </div>
+
+          <span class="badge badge-gold">
+            {lang === 'en' ? "Virtual Campus · Moodle" : "Campus Virtual · Moodle"}
+          </span>
+
+          <h1>
+            {lang === 'en' ? "Virtual Campus · Primigenias 33" : "Aula Virtual · Primigenias 33"}
+          </h1>
+
           <p>
             {lang === 'en'
-              ? "If you are not redirected automatically to the Moodle login screen, click the button below."
-              : "Si no eres redirigido automáticamente a la pantalla de inicio de sesión de Moodle, haz clic en el botón."}
+              ? "Welcome to your learning space. Click the button below to open the Moodle Virtual Campus in a new tab and sign in with your username and password."
+              : "Bienvenido a tu espacio de aprendizaje. Haz clic en el botón para abrir el Campus Virtual en una nueva pestaña e ingresar con tu usuario y contraseña."}
           </p>
+
           <div class="campus-actions">
-            <a id="campusLoginLink" href={configuredCampusUrl || getUrl("/contacto/")} class="btn btn-primary btn-lg">
+            <a
+              id="campusLoginLink"
+              href={configuredCampusUrl || "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-lg"
+            >
               {lang === 'en' ? "Go to Moodle Login" : "Ir al inicio de sesión del Campus"}
             </a>
             <a href={getUrl("/contacto/")} class="btn btn-secondary">
@@ -55,37 +78,50 @@ const configuredCampusUrl = import.meta.env.PUBLIC_CAMPUS_URL || "";
       : `${window.location.protocol}//${window.location.hostname}:8085/login/index.php`;
 
     link.href = targetUrl;
-    window.location.replace(targetUrl);
   });
 </script>
 
 <style>
   .campus-main {
-    min-height: 60vh;
-    padding: 3rem 0;
+    min-height: 70vh;
+    padding: 3rem 0 4rem;
   }
 
   .campus-card {
-    max-width: 680px;
+    max-width: 780px;
     margin: 0 auto;
     padding: 2.5rem;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.1rem;
+    gap: 1.25rem;
+  }
+
+  .campus-preview-box {
+    width: 100%;
+    max-width: 560px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(255, 189, 89, 0.35);
+  }
+
+  .campus-preview-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
   }
 
   .campus-card h1 {
-    font-size: 2rem;
-    color: #ffffff;
+    font-size: 2.2rem;
+    color: var(--text-main);
     margin: 0;
   }
 
   .campus-card p {
+    max-width: 600px;
     color: var(--text-muted);
-    font-size: 1rem;
-    line-height: 1.65;
     margin: 0;
   }
 
@@ -94,6 +130,26 @@ const configuredCampusUrl = import.meta.env.PUBLIC_CAMPUS_URL || "";
     flex-wrap: wrap;
     justify-content: center;
     gap: 1rem;
-    margin-top: 0.5rem;
+    margin-top: 0.35rem;
+  }
+
+  @media (max-width: 768px) {
+    .campus-card {
+      padding: 1.75rem 1.25rem;
+    }
+
+    .campus-card h1 {
+      font-size: 1.75rem;
+    }
+
+    .campus-actions {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .campus-actions .btn {
+      width: 100%;
+    }
   }
 </style>
