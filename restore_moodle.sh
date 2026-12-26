@@ -35,7 +35,6 @@ docker compose -f docker-compose.prod.yml rm -f crisol-moodle-app crisol-moodle-
 docker volume rm "${APP_VOL}" "${DATA_VOL}" "${DB_VOL}" || true
 docker volume create "${APP_VOL}" >/dev/null
 docker volume create "${DATA_VOL}" >/dev/null
-docker volume create "${DB_VOL}" >/dev/null
 
 echo "4. Extrayendo código y moodledata desde los backups..."
 docker run --rm -v "${APP_VOL}:/volume" -v "$(pwd):/backup" ubuntu tar xzf /backup/moodle_code_backup.tar.gz -C /volume
@@ -50,17 +49,22 @@ docker run --rm -v "${APP_VOL}:/volume" ubuntu bash -c "
 
 echo "6. Iniciando MariaDB..."
 docker compose -f docker-compose.prod.yml up -d crisol-moodle-db
-echo "   Esperando a que MariaDB esté lista..."
-for i in $(seq 1 30); do
-  if docker exec crisol-moodle-db mysqladmin ping -h localhost -u root -pCrisolDBRootPassword2026! --silent >/dev/null 2>&1; then
+echo "   Esperando a que MariaDB complete su inicialización y acepte conexiones..."
+DB_READY=0
+for i in $(seq 1 45); do
+  if docker exec crisol-moodle-db mysql -h 127.0.0.1 -u moodleuser -pCrisolMoodleDBPass2026! -e "SELECT 1;" >/dev/null 2>&1; then
+    DB_READY=1
     break
   fi
   sleep 2
 done
+if [ "${DB_READY}" -ne 1 ]; then
+  echo "ERROR: MariaDB no respondió a tiempo con moodleuser."
+  exit 1
+fi
 
 echo "7. Restaurando base de datos de Moodle..."
-docker cp moodle_db_backup.sql crisol-moodle-db:/tmp/moodle_db_backup.sql
-docker exec crisol-moodle-db sh -c "mysql -u moodleuser -pCrisolMoodleDBPass2026! moodle < /tmp/moodle_db_backup.sql && rm -f /tmp/moodle_db_backup.sql"
+docker exec -i crisol-moodle-db sh -c "mysql -h 127.0.0.1 -u moodleuser -pCrisolMoodleDBPass2026! moodle" < moodle_db_backup.sql
 
 echo "8. Iniciando Moodle..."
 docker compose -f docker-compose.prod.yml up -d crisol-moodle-app
