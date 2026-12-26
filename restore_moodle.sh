@@ -42,6 +42,7 @@ docker run --rm -v "${DATA_VOL}:/volume" -v "$(pwd):/backup" ubuntu tar xzf /bac
 
 echo "5. Actualizando config.php con credenciales y URL (${TARGET_URL})..."
 docker run --rm -v "${APP_VOL}:/volume" ubuntu bash -c "
+  sed -i \"s|'mariadb'|'crisol-moodle-db'|g\" /volume/config.php
   sed -i 's|crisol_moodle_pass_2026|CrisolMoodleDBPass2026!|g' /volume/config.php
   sed -i 's|http://localhost:8085|${TARGET_URL}|g' /volume/config.php
   sed -i 's|http://194\.163\.144\.149:8085|${TARGET_URL}|g' /volume/config.php
@@ -71,8 +72,8 @@ docker compose -f docker-compose.prod.yml up -d crisol-moodle-app
 sleep 8
 
 echo "9. Reemplazando URLs en la base de datos y aplicando tema Amanecer Andino..."
-docker exec crisol-moodle-app php admin/cli/replace.php --non-interactive --search="http://localhost:8085" --replace="${TARGET_URL}" || true
-docker exec crisol-moodle-app php admin/cli/replace.php --non-interactive --search="http://194.163.144.149:8085" --replace="${TARGET_URL}" || true
+docker exec crisol-moodle-app php admin/tool/replace/cli/replace.php --non-interactive --search="http://localhost:8085" --replace="${TARGET_URL}" || true
+docker exec crisol-moodle-app php admin/tool/replace/cli/replace.php --non-interactive --search="http://194.163.144.149:8085" --replace="${TARGET_URL}" || true
 docker exec crisol-moodle-app /opt/crisol-theme/apply_login_theme.sh
 
 echo "========================================="
