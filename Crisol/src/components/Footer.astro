@@ -113,6 +113,19 @@ const institutionalLinks = isEn
     </div>
   </div>
 
+  <div class="footer-quote-band">
+    <div class="container">
+      <blockquote class="footer-jung-quote">
+        <p>
+          {isEn
+            ? "“Until you make the unconscious conscious, it will direct your life and you will call it fate.”"
+            : "“Hasta que lo inconsciente no se haga consciente, dirigirá tu vida y tú lo llamarás destino.”"}
+        </p>
+        <cite>Carl Gustav Jung</cite>
+      </blockquote>
+    </div>
+  </div>
+
   <div class="footer-bottom">
     <div class="container">
       <p>
@@ -132,8 +145,8 @@ const institutionalLinks = isEn
 
 <style>
   .footer-section {
-    background: #090a1c;
-    border-top: 1px solid rgba(255, 189, 89, 0.24);
+    background: #14193b;
+    border-top: 1px solid rgba(255, 189, 89, 0.28);
     padding: 3.75rem 0 0;
     color: #fff8e8;
   }
@@ -261,8 +274,39 @@ const institutionalLinks = isEn
     text-decoration: underline;
   }
 
+  .footer-quote-band {
+    border-top: 1px solid rgba(255, 189, 89, 0.2);
+    background: rgba(24, 30, 70, 0.55);
+    padding: 1.5rem 0;
+    text-align: center;
+  }
+
+  .footer-jung-quote {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .footer-jung-quote p {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    font-style: italic;
+    color: #fff8e8;
+    line-height: 1.55;
+  }
+
+  .footer-jung-quote cite {
+    display: block;
+    font-style: normal;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffbd59;
+  }
+
   .footer-bottom {
-    background: #040714;
+    background: #0e122e;
     border-top: 1px solid rgba(255, 189, 89, 0.18);
     padding: 1.25rem 0;
     text-align: center;

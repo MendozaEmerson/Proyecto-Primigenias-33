@@ -7,11 +7,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap');
 
 :root {
-  --bg-primary: #040714;
-  --bg-secondary: #060919;
-  --bg-card: rgba(11, 12, 34, 0.96);
-  --bg-card-solid: #0b0c22;
-  --bg-card-hover: rgba(16, 18, 48, 0.98);
+  --bg-primary: #14193b;
+  --bg-secondary: #1b224f;
+  --bg-card: rgba(24, 29, 72, 0.88);
+  --bg-card-solid: #181d48;
+  --bg-card-hover: rgba(31, 38, 92, 0.94);
 
   --accent-flame: #ffbd59;
   --accent-orange: #f59e0b;
@@ -74,7 +74,7 @@ body {
   color: var(--text-main);
   background-color: var(--bg-primary);
   background-image:
-    linear-gradient(180deg, rgba(4, 7, 20, 0.93) 0%, rgba(5, 8, 22, 0.97) 100%),
+    linear-gradient(180deg, rgba(20, 25, 59, 0.62) 0%, rgba(22, 28, 66, 0.78) 100%),
     url('/images/backgrounds/bg-global.png');
   background-size: cover;
   background-position: center top;
@@ -270,26 +270,26 @@ a {
 }
 
 .bg-dim {
-  background-color: rgba(7, 9, 24, 0.82);
+  background-color: rgba(26, 32, 74, 0.62);
 }
 
 .hero-bg-contact {
   position: relative;
-  background-image: linear-gradient(180deg, rgba(4, 7, 20, 0.84) 0%, rgba(8, 10, 28, 0.97) 100%), url('/images/backgrounds/bg-extra-2.png');
+  background-image: linear-gradient(180deg, rgba(20, 25, 59, 0.45) 0%, rgba(20, 25, 59, 0.76) 100%), url('/images/backgrounds/bg-extra-2.png');
   background-size: cover;
   background-position: center center;
 }
 
 .hero-bg-overlay {
   position: relative;
-  background-image: linear-gradient(180deg, rgba(4, 7, 20, 0.84) 0%, rgba(8, 10, 28, 0.97) 100%), url('/images/backgrounds/bg-global.png');
+  background-image: linear-gradient(180deg, rgba(20, 25, 59, 0.42) 0%, rgba(20, 25, 59, 0.74) 100%), url('/images/backgrounds/bg-global.png');
   background-size: cover;
   background-position: center top;
 }
 
 .section-parallax {
   position: relative;
-  background-image: linear-gradient(180deg, rgba(4, 7, 20, 0.86) 0%, rgba(8, 10, 28, 0.97) 100%), url('/images/backgrounds/bg-home-mid.png');
+  background-image: linear-gradient(180deg, rgba(20, 25, 59, 0.5) 0%, rgba(20, 25, 59, 0.78) 100%), url('/images/backgrounds/bg-home-mid.png');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

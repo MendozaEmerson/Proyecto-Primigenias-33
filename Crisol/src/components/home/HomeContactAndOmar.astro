@@ -39,8 +39,8 @@ const getUrl = (path: string) => path === '/' && basePath ? basePath + '/' : bas
     <div class="glass-panel omar-intro-card">
       <div class="omar-photo-col">
         <img
-          src="/images/omar.png"
-          alt={lang === "en" ? "Omar Orlando Zambrano Pinto - Founder of Primigenias 33" : "Omar Orlando Zambrano Pinto - Fundador de Primigenias 33"}
+          src="/images/omar.jpeg"
+          alt={lang === "en" ? "Omar Zambrano - Founder of Primigenias 33" : "Omar Zambrano - Fundador de Primigenias 33"}
           class="omar-photo"
         />
       </div>
@@ -49,7 +49,7 @@ const getUrl = (path: string) => path === '/' && basePath ? basePath + '/' : bas
         <span class="badge badge-gold">
           {lang === "en" ? "Founder & Lead Coach" : "Fundador y Coach Principal"}
         </span>
-        <h2>Omar Orlando Zambrano Pinto</h2>
+        <h2>Omar Zambrano</h2>
         <p>
           {lang === "en"
             ? "Trained in Industrial Engineering and transformed through Ontic Numerology, Omar walks alongside people in private consultations, live workshops, and trainings to decode their numerological chart, understand their essence, and organize their personal growth with practical tools."
@@ -117,7 +117,7 @@ const getUrl = (path: string) => path === '/' && basePath ? basePath + '/' : bas
     margin: 0 auto;
     padding: 2.5rem;
     display: grid;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 320px 1fr;
     gap: 2.5rem;
     align-items: center;
   }
@@ -126,7 +126,8 @@ const getUrl = (path: string) => path === '/' && basePath ? basePath + '/' : bas
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 2px solid var(--accent-gold, #f59e0b);
-    height: 320px;
+    aspect-ratio: 4 / 3;
+    height: auto;
   }
 
   .omar-photo {
