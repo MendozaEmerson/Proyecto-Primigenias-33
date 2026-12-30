@@ -164,6 +164,62 @@ const waActivitiesUrl = "https://wa.me/51967747483?text=Hola%2C%20INICIO.%20Cono
         </div>
       </div>
     </section>
+
+    <!-- Equipo de apoyo tecnológico -->
+    <section class="section tech-support-section">
+      <div class="container">
+        <div class="section-title">
+          <span class="badge badge-gold">
+            {lang === 'en' ? "Platform & Campus" : "Plataforma y Campus"}
+          </span>
+          <h2>
+            {lang === 'en' ? "Technical Support Team" : "Equipo de apoyo tecnológico"}
+          </h2>
+        </div>
+
+        <article class="glass-panel tech-team-card">
+          <div class="founder-img-col">
+            <div class="founder-img-card tech-img-card breathing-glow">
+              <img
+                src="/images/emerson.jpeg"
+                alt={lang === 'en' ? "Emerson Mendoza - Development and Technical Support" : "Emerson Mendoza - Desarrollo y soporte tecnológico"}
+                class="tech-img"
+              />
+            </div>
+          </div>
+
+          <div class="founder-info-col">
+            <span class="badge badge-gold">
+              {lang === 'en' ? "Development and Technical Support" : "Desarrollo y soporte tecnológico"}
+            </span>
+            <h3 class="tech-member-name text-gradient-flame">Emerson Mendoza</h3>
+
+            <blockquote class="founder-quote-box">
+              <p>
+                {lang === 'en'
+                  ? "I am Emerson Mendoza, responsible for the development and technical support of PRIMIGENIAS 33."
+                  : "Soy Emerson Mendoza, responsable del desarrollo y soporte tecnológico de PRIMIGENIAS 33."}
+              </p>
+              <p>
+                {lang === 'en'
+                  ? "I am passionate about creating digital tools that bring people closer to knowledge and facilitate their learning experiences."
+                  : "Me apasiona crear herramientas digitales que acerquen a las personas al conocimiento y faciliten sus experiencias de aprendizaje."}
+              </p>
+              <p>
+                {lang === 'en'
+                  ? "From the technological side, I oversee the operation of our website and virtual campus, ensuring that every student finds a simple, stable, and accessible environment."
+                  : "Desde el ámbito tecnológico, cuido el funcionamiento de nuestra página web y del campus virtual, procurando que cada estudiante encuentre un entorno sencillo, estable y accesible."}
+              </p>
+              <p>
+                {lang === 'en'
+                  ? "I believe technology can also be a bridge to learn, connect, and discover."
+                  : "Creo que la tecnología también puede ser un puente para aprender, conectar y descubrir."}
+              </p>
+            </blockquote>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <!-- Modal Lightbox para ampliar la fotografía original del Valle Sagrado -->
@@ -269,6 +325,35 @@ const waActivitiesUrl = "https://wa.me/51967747483?text=Hola%2C%20INICIO.%20Cono
     gap: 3rem;
     padding: 2.75rem;
     align-items: start;
+  }
+
+  .tech-support-section {
+    padding-top: 1rem;
+  }
+
+  .tech-team-card {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 3rem;
+    padding: 2.75rem;
+    align-items: center;
+  }
+
+  .tech-img-card {
+    aspect-ratio: 1 / 1;
+  }
+
+  .tech-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .tech-member-name {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0;
   }
 
   .symbol-text-col {
@@ -451,7 +536,8 @@ const waActivitiesUrl = "https://wa.me/51967747483?text=Hola%2C%20INICIO.%20Cono
 
   @media (max-width: 960px) {
     .founder-hero-grid,
-    .symbol-grid {
+    .symbol-grid,
+    .tech-team-card {
       grid-template-columns: 1fr;
     }
 
@@ -462,11 +548,13 @@ const waActivitiesUrl = "https://wa.me/51967747483?text=Hola%2C%20INICIO.%20Cono
   }
 
   @media (max-width: 768px) {
-    .founder-info-col h1 {
+    .founder-info-col h1,
+    .tech-member-name {
       font-size: 2rem;
     }
 
-    .symbol-grid {
+    .symbol-grid,
+    .tech-team-card {
       padding: 1.75rem;
     }
   }
